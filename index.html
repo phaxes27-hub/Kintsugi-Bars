@@ -328,8 +328,8 @@ body.video #exitVideo{display:inline-flex}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kintsugi Bars">
 <meta name="theme-color" content="#120a24">
@@ -406,7 +406,7 @@ body.video #exitVideo{display:inline-flex}
       <div class="recordrow">
         <button class="recordbtn" id="recordBtn" aria-pressed="false"><i aria-hidden="true"></i><span id="recordLabel">Registra video per i social</span></button>
       </div>
-      <p class="hint">Verticale 9:16 con camera, voce e beat già mixati. Le parole restano centrali, con spazio ai lati per l'interfaccia di TikTok/Reels.</p>
+      <p class="hint">Verticale 9:16 con camera, voce e beat già mixati. Le parole restano centrali, con spazio ai lati per l'interfaccia di TikTok/Reels. Il beat si sente anche col telefono in silenzioso: basta il volume media alzato.</p>
       <div class="recresult" id="recResult">
         <video id="recPreview" controls playsinline></video>
         <div class="row">
@@ -843,14 +843,68 @@ function paintWords(){
 /* ================= AUDIO ================= */
 var AC=null, master=null, schedTimer=null, nextStepTime=0, schedStep=0, uiQueue=[], rafId=null;
 var recDest=null, beatSource=null, uploadedBuffer=null, beatStartPending=false;
+var silentEl=null;
 
 function ensureAudio(){
-  if(AC) { if(AC.state==="suspended" && !state.paused) AC.resume(); return; }
+  if(AC) { if(AC.state!=="running" && !state.paused) AC.resume(); return; }
   AC = new (window.AudioContext||window.webkitAudioContext)();
   var comp = AC.createDynamicsCompressor();
   comp.threshold.value=-14; comp.ratio.value=6;
   master = AC.createGain(); master.gain.value = $("vol").value/100 * .9;
   master.connect(comp); comp.connect(AC.destination);
+  AC.onstatechange=function(){
+    /* iOS can drop the context to "interrupted" (call, Siri, app switch) */
+    if(state.playing && !state.paused && AC.state!=="running"){
+      var p=AC.resume(); if(p&&p.catch) p.catch(function(){});
+    }
+  };
+}
+
+/* iPhone silent switch mutes plain WebAudio, which is why the beat was
+   audible while recording (the microphone switches the audio session to
+   play-and-record, ignoring the switch) but silent on plain Parti/Play.
+   Fix, all inside the tap gesture: ask for a "playback" audio session and
+   run a near-silent looping media element, which puts iOS in media-playback
+   mode so the beat sounds even with the silent switch on. */
+function setAudioSession(type){
+  try{ if(navigator.audioSession) navigator.audioSession.type=type; }catch(e){}
+}
+function silentLoopUrl(){
+  var rate=22050, n=rate, buf=new ArrayBuffer(44+n*2), v=new DataView(buf);
+  function str(off,s){ for(var i=0;i<s.length;i++) v.setUint8(off+i,s.charCodeAt(i)); }
+  str(0,"RIFF"); v.setUint32(4,36+n*2,true); str(8,"WAVEfmt ");
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,rate,true); v.setUint32(28,rate*2,true);
+  v.setUint16(32,2,true); v.setUint16(34,16,true);
+  str(36,"data"); v.setUint32(40,n*2,true);
+  for(var i=0;i<n;i++)
+    v.setInt16(44+i*2,Math.round(Math.sin(i/rate*440*2*Math.PI)*2),true);
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+}
+function startSilentLoop(){
+  if(!silentEl){
+    silentEl=document.createElement("audio");
+    silentEl.loop=true; silentEl.volume=.05; silentEl.preload="auto";
+    silentEl.setAttribute("playsinline","");
+    silentEl.src=silentLoopUrl();
+  }
+  if(silentEl.paused){
+    var p=silentEl.play(); if(p&&p.catch) p.catch(function(){});
+  }
+}
+function stopSilentLoop(){ if(silentEl && !silentEl.paused) silentEl.pause(); }
+function unlockAudio(forRecording){
+  setAudioSession(forRecording ? "play-and-record" : "playback");
+  ensureAudio();
+  if(AC.state!=="running" && !state.paused){
+    var p=AC.resume(); if(p&&p.catch) p.catch(function(){});
+  }
+  try{ /* one silent frame inside the tap: the classic iOS unlock */
+    var src=AC.createBufferSource();
+    src.buffer=AC.createBuffer(1,1,AC.sampleRate);
+    src.connect(AC.destination); src.start(0);
+  }catch(e){}
+  startSilentLoop();
 }
 function env(g,t,a,peak,dec){ g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(peak,t+a); g.gain.exponentialRampToValueAtTime(.0001,t+a+dec); }
 function click(t,down){
@@ -864,9 +918,17 @@ function click(t,down){
    downbeat lands exactly where the count-in ends and loops stay on the bar.
    The master bus feeds the speakers and the social recording alike. */
 function decodeAudio(arrayBuffer){
-  ensureAudio();
+  /* Decode without creating the realtime context: creating it at page load,
+     outside a tap, leaves it suspended/interrupted on iOS. It is created
+     later, inside the Parti/Registra tap, by unlockAudio(). */
+  var ctx=AC;
+  if(!ctx){
+    var Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+    if(Offline) ctx=new Offline(2,44100,44100);
+    else { ensureAudio(); ctx=AC; }
+  }
   return new Promise(function(resolve,reject){
-    var p = AC.decodeAudioData(arrayBuffer, resolve, reject);
+    var p = ctx.decodeAudioData(arrayBuffer, resolve, reject);
     if(p && p.then) p.then(resolve, reject);
   });
 }
@@ -967,8 +1029,7 @@ function paintDots(s16){
 }
 
 function startGame(){
-  ensureAudio();
-  if(AC.state==="suspended") AC.resume();
+  unlockAudio(state.recording);
   if(!currentBuffer()){
     if(beatStartPending) return;
     beatStartPending=true;
@@ -1008,7 +1069,8 @@ function stopGame(){
   uiQueue=[]; $("countdown").classList.remove("show");
   document.querySelectorAll(".dot").forEach(function(d){d.classList.remove("on");});
   stopBeatSource();
-  if(AC && AC.state==="suspended") AC.resume();
+  if(AC && AC.state!=="running") AC.resume();
+  if(!state.recording) stopSilentLoop();
   setPlayUI(); paintWords();
 }
 function finish(){
@@ -1042,14 +1104,30 @@ function setPlayUI(){
 
 $("playBtn").addEventListener("click",function(){
   if(state.recording){ toast("Stai registrando: premi Ferma e salva per chiudere il take"); return; }
-  if(!state.playing){ startGame(); return; }
+  if(!state.playing){
+    /* unlock synchronously in the tap, before any async beat loading:
+       on iPhone this is what makes the beat audible without recording */
+    unlockAudio(false);
+    startGame(); return;
+  }
   /* suspending the context freezes the beat and the word grid together */
   if(state.paused){
-    state.paused=false; AC.resume();
+    state.paused=false; unlockAudio(false);
   } else {
-    state.paused=true; AC.suspend();
+    state.paused=true; AC.suspend(); stopSilentLoop();
   }
   setPlayUI();
+});
+/* If iOS interrupts the audio mid-run, the next tap re-unlocks it. */
+document.addEventListener("pointerdown",function(){
+  if(state.playing && !state.paused &&
+     ((AC && AC.state!=="running") || (silentEl && silentEl.paused)))
+    unlockAudio(state.recording);
+},{passive:true});
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden && state.playing && !state.paused && AC && AC.state!=="running"){
+    var p=AC.resume(); if(p&&p.catch) p.catch(function(){});
+  }
 });
 $("shuffleBtn").addEventListener("click",function(){
   if(state.recording){ toast("Stai registrando: chiudi il take prima di cambiare parole"); return; }
@@ -1584,8 +1662,7 @@ function startRecording(){
     return;
   }
   btn.disabled=true; $("recordLabel").textContent="Preparo camera e microfono…";
-  ensureAudio();
-  if(AC.state==="suspended") AC.resume();
+  unlockAudio(true);
   ensureCamMic(true).then(function(stream){
     if(!recCanvas){ recCanvas=document.createElement("canvas"); recCanvas.width=RW; recCanvas.height=RH; }
     recCtx=recCanvas.getContext("2d");
@@ -1633,6 +1710,8 @@ function stopRecording(){
   if(!state.recording || recStopping) return;
   recStopping=true;
   state.recording=false;
+  stopSilentLoop();
+  setAudioSession("playback");
   cancelAnimationFrame(recRaf);
   if(micSource){ try{micSource.disconnect();}catch(e){} micSource=null; }
   if(micGain){ try{micGain.disconnect();}catch(e){} micGain=null; }
@@ -1665,6 +1744,7 @@ function finalizeRecording(){
 }
 $("recordBtn").addEventListener("click",function(){
   if(state.recording){ stopGame(); stopRecording(); return; }
+  unlockAudio(true);
   startRecording();
 });
 
