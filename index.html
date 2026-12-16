@@ -13,7 +13,6 @@
 <meta name="apple-mobile-web-app-title" content="Kintsugi Bars">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -456,7 +455,7 @@ body.video #exitVideo{display:inline-flex}
           <span class="chev" aria-hidden="true">▾</span>
         </button>
         <div class="panelbody" id="modePanelBody">
-        <p class="sub">Griglia: ogni quartina ha la stessa rima, la successiva cambia. Drop: parola a sorpresa nel freestyle libero. 1 minuto: 3 parole da inserire entro 60 secondi.</p>
+        <p class="sub">Griglia: ogni quartina ha la stessa rima, la successiva cambia — anche con inglesismi in uso in Italia (flow, beat, cash, ghosting…). Drop: parola a sorpresa nel freestyle libero. 1 minuto: 3 parole random da inserire entro 60 secondi.</p>
         <div class="chips" id="modeChips">
           <button class="chip on" data-mode="grid">Griglia 4×4</button>
           <button class="chip" data-mode="big">Una parola</button>
@@ -490,7 +489,7 @@ body.video #exitVideo{display:inline-flex}
           <p class="sub" id="dropInfo" style="margin:10px 0 0"></p>
         </div>
         <div id="minuteSettings" hidden>
-          <p class="sub" style="margin:12px 0 0">Tre parole casuali, tutte visibili da subito, e <b>60 secondi</b> di beat per inserirle nel freestyle, nell'ordine che vuoi. Quando ne prendi una, toccala per segnartela.</p>
+          <p class="sub" style="margin:12px 0 0">Tre parole <b>generate random</b> da mondi diversi — città, emozioni, oggetti, inglesismi… — tutte visibili da subito, e <b>60 secondi</b> di beat per inserirle nel freestyle, nell'ordine che vuoi. Ogni estrazione è nuova: premi ↻ Parole per rigenerarle. Quando ne prendi una, toccala per segnartela.</p>
         </div>
         <h3 style="margin-top:18px">Difficoltà</h3>
         <div class="chips" id="diffChips" style="margin-top:8px">
@@ -534,7 +533,7 @@ body.video #exitVideo{display:inline-flex}
       <section class="panel">
         <h3>Per il contenuto del giorno</h3>
         <ol class="steps">
-          <li><b>Sfida di oggi</b> sotto il palco: stessa combinazione per tutto il giorno, perfetta come serie. Oppure <b>Drop sorpresa</b> (parola casuale ogni 8/16/32/64 barre) o <b>1 minuto · 3 parole</b>: tre parole da inserire entro 60 secondi.</li>
+          <li><b>Sfida di oggi</b> sotto il palco: stessa combinazione per tutto il giorno, perfetta come serie. Oppure <b>Drop sorpresa</b> (parola casuale ogni 8/16/32/64 barre) o <b>1 minuto · 3 parole</b>: tre parole random, da mondi diversi, da inserire entro 60 secondi.</li>
           <li>Premi <b>Registra video per i social</b>: parte il conteggio e registra camera, voce e beat in verticale 9:16. Cuffie consigliate, così il beat non rientra nel microfono.</li>
           <li>A fine take scarica il video e caricalo su TikTok/Reels. Chiudi con una domanda: <i>«Tu quante ne prendi senza saltarne una?»</i></li>
         </ol>
@@ -582,43 +581,211 @@ body.video #exitVideo{display:inline-flex}
 
 <script>
 "use strict";
-/* ================= WORD BANKS (italiano) ================= */
-var BANKS = {
-  facile: ["casa","strada","notte","luna","cuore","mare","sole","fuoco","vento","città","tempo","vita","sogno","luce","ombra","mano","voce","sangue","terra","cielo","pane","vino","porta","scala","treno","fiume","monte","neve","pioggia","estate","inverno","mamma","fratello","amico","nemico","specchio","vetro","ferro","oro","carta","penna","libro","scuola","lavoro","soldi","fame","sete","sonno","risata","pianto","bacio","abbraccio","danza","canzone","chitarra","batteria","palco","microfono","cuffie","viaggio","valigia","chiave","serratura","giardino","balcone","finestra","tetto","ponte","isola","deserto","foresta","stella","cometa","fulmine","tuono"],
-  medio: ["maschera","silenzio","periferia","memoria","promessa","vertigine","abisso","radice","tempesta","specchio","corridoio","ascensore","semaforo","marciapiede","autostrada","benzina","cemento","ruggine","cenere","brace","fumo","nebbia","brivido","battito","respiro","sguardo","pelle","cicatrici","tatuaggio","anello","collana","lavica","vulcano","eruzione","marea","naufragio","ancora","bussola","orizzonte","confine","frontiera","esilio","ritorno","addio","incontro","scontro","tradimento","perdono","vendetta","orgoglio","vergogna","paura","coraggio","desiderio","tentazione","peccato","preghiera","altare","campana","cimitero","fantasma","demone","angelo","inferno","paradiso","giudizio","sentenza","prigione","catena","libertà","rivoluzione","bandiera","esercito","guerra","pace","bomba","contratto","prezzo","mercato","vetrina","maschere","sommerso","superficie","profondo","risalita","caduta","equilibrio","gravità","orbita","eclissi","crepuscolo","alba","tramonto","mezzanotte","insonnia","incubo","delirio","febbre","veleno","antidoto","medicina","ferita","sutura","vampiro","lupo","serpente","corvo","farfalla","ragnatela","labirinto","enigma","segreto","bugia","verità","confessione","testamento","eredità","debito","credito","interesse","fallimento","successo","fama","applauso","fischio","sipario","backstage","tour","studio","mixer","frequenza","distorsione","riverbero","campione","ritornello","strofa","punchline","freestyle","cypher","quartiere","palazzo","cortile","ringhiera","citofono","portineria"],
-  difficile: ["paradosso","effimero","coscienza","ipocrisia","nostalgia","oblio","metamorfosi","apocalisse","resurrezione","maledizione","benedizione","tentazione","ossessione","allucinazione","dissociazione","identità","alterità","solitudine","moltitudine","indifferenza","compassione","redenzione","dannazione","purgatorio","limbo","eternità","istante","infinito","assenza","presenza","distanza","vicinanza","intimità","vulnerabilità","armatura","crepa","frattura","sutura","cicatrice","membrana","simbionte","parassita","predatore","sopravvivenza","estinzione","evoluzione","mutazione","clonazione","simulazione","illusione","disillusione","utopia","distopia","anarchia","tirannia","democrazia","propaganda","censura","sorveglianza","algoritmo","intelligenza","artificiale","schermo","riflesso","frammento","mosaico","caleidoscopio","prisma","spettro","frequenza","risonanza","dissonanza","armonia","contrappunto","improvvisazione","composizione","partitura","sinfonia","requiem","elegia","epitaffio","manoscritto","pergamena","inchiostro","calligrafia","filologia","etimologia","metafora","allegoria","simbolo","archetipo","mito","leggenda","profezia","oracolo","enigma","sfinge","chimera","fenice","idra","minotauro","labirinto","dedalo","icarо","prometeo","sisifo","tantalo","orfeo","euridice","persefone","ade","olimpo","elisi","stige","lete","acheronte"]
-};
-BANKS.difficile = BANKS.difficile.map(function(w){return w.replace(/[^\x00-\x7FÀ-ÿ]/g,"o");});
+/* ================= WORD BANKS =================
+   Vocabolario volutamente non banale: concreto, astratto, urbano,
+   letterario e inglesismi in uso in Italia (rap, social, lavoro, vita
+   quotidiana). Le parole in rima sono raggruppate per suono finale
+   come si pronuncia in Italia: flow/show/bro, beat/street/feat,
+   cash/flash/crash, ghosting/scrolling/overthinking e così via. */
 
-var FAMILIES = {
-  "-ore": ["cuore","dolore","amore","errore","valore","onore","rumore","sudore","splendore","sapore","colore","fiore","autore","motore","dottore","pastore","signore","favore","rigore","stupore"],
-  "-ita": ["vita","ferita","salita","gradita","partita","finita","infinita","smarrita","pentita","tradita","svanita","guarita","riuscita","fallita","proibita","scolpita","cucita","vestita","inseguita","fuggita"],
-  "-ento": ["momento","vento","sentimento","tormento","lamento","argento","cemento","spavento","talento","frammento","documento","monumento","pavimento","appartamento","giuramento","tradimento","pentimento","smarrimento","divertimento","appuntamento"],
-  "-are": ["mare","amare","cantare","ballare","sognare","volare","sperare","restare","guardare","ascoltare","respirare","lottare","brillare","bruciare","gelare","affogare","arrivare","scappare","tornare","gridare"],
-  "-ino": ["bambino","cammino","destino","vicino","burattino","mattino","casino","vino","pino","giardino","assassino","clandestino","divino","marino","contadino","cittadino","pellegrino","mattutino","confino","bottino"],
-  "-ano": ["mano","lontano","piano","strano","umano","sovrano","vulcano","oceano","capitano","quotidiano","metropolitano","soprano","africano","americano","siciliano","villano","profano","arcano","sano","invano"],
-  "-etto": ["tetto","petto","letto","difetto","rispetto","sospetto","progetto","concetto","affetto","effetto","biglietto","cassetto","giacchetto","berretto","sonetto","duetto","quartetto","muretto","vialetto","boschetto"],
-  "-ura": ["paura","natura","creatura","armatura","frattura","sutura","cultura","struttura","avventura","sventura","scrittura","pittura","scultura","censura","dittatura","temperatura","fessura","radura","pianura","altura"],
-  "-anza": ["speranza","distanza","costanza","ignoranza","arroganza","eleganza","abbondanza","mancanza","somiglianza","alleanza","lontananza","usanza","danza","stanza","creanza","temperanza","rimembranza","vacanza","fratellanza","padronanza"],
-  "-ione": ["passione","illusione","ossessione","confessione","rivoluzione","evoluzione","distorsione","attrazione","emozione","devozione","tentazione","maledizione","benedizione","resurrezione","dissociazione","simulazione","proiezione","riflessione","percezione","intuizione"],
-  "-aggio": ["viaggio","coraggio","messaggio","personaggio","paesaggio","linguaggio","oltraggio","salvataggio","pedaggio","ancoraggio","montaggio","missaggio","tatuaggio","passaggio","vantaggio","svantaggio","ingranaggio","miraggio","villaggio","omaggio"],
-  "-ella": ["stella","bella","sorella","cappella","sentinella","cittadella","fiammella","novella","ribella","modella","cartella","padella","scodella","rotella","manovella","finestrella","passerella","mortadella","tarantella","cancella"],
-  "-otto / -utto": ["cappotto","rotto","sotto","botto","otto","cotto","dotto","prodotto","condotto","ridotto","corrotto","interrotto","distrutto","costrutto","soprattutto","dappertutto","asciutto","frutto","lutto","brutto"],
-  "-egno": ["disdegno","segno","regno","impegno","disegno","sdegno","contegno","ingegno","legno","sostegno","pegno","ritegno","disimpegno","contrassegno","insegno","consegno","assegno"],
-  "-ume": ["fiume","lume","volume","costume","acume","bitume","legume","albume","cardume","presume","assume","riassume"],
-  "-enza": ["presenza","assenza","coscienza","pazienza","violenza","resistenza","esistenza","differenza","indifferenza","intelligenza","esperienza","conoscenza","potenza","impotenza","decadenza","rinascenza","effervescenza","trasparenza","apparenza","decenza"]
+/* --- 1 minuto: 3 parole random da categorie diverse --- */
+var MINUTE_POOLS = {
+  "città": {
+    base: ["periferia","citofono","marciapiede","semaforo","tangenziale","rotonda","autogrill","distributore","ascensore","scale mobili","parcheggio","stazione","metropolitana","tram","autobus","traffico","clacson","lampione","asfalto","cemento","palazzo","cortile","ringhiera","balcone","portineria","quartiere","mercato","vetrina","insegna al neon","sottopassaggio","cavalcavia","svincolo","casello","benzinaio","officina","carrozzeria","tabaccaio","edicola","farmacia","supermercato","centro commerciale","fast food","kebabbaro","pizzeria","trattoria","osteria","birreria","discoteca","locale","buttafuori","fila","biglietteria","guardaroba"],
+    hard: ["urbanistica","gentrificazione","degrado","abbandono","speculazione","sfratto","occupazione","abusivismo","condono","sanatoria","catasto","ipoteca","pignoramento","fallimento","liquidazione","ristrutturazione","demolizione","cantiere","impalcatura","gru","betoniera","asfaltatura","fognatura","acquedotto","depuratore","inceneritore","discarica","termovalorizzatore","smog","polveri sottili","isola di calore","desertificazione","spopolamento","pendolarismo","fuorisede","emigrazione","immigrazione","integrazione","segregazione","ghetto","banlieue","slum","favela","baraccopoli","tendopoli","dormitorio","mensa","caritas","volontariato","associazionismo","comitato di quartiere"]
+  },
+  "oggetti": {
+    base: ["scontrino","bollette","sveglia","chiavi di casa","portafoglio","zaino","valigia","ombrello","occhiali da sole","cuffie","caricabatterie","powerbank","auricolari","smartphone","laptop","tablet","console","controller","joystick","tastiera","mouse","schermo","stampante","fotocopiatrice","cafettera","moka","frigorifero","lavatrice","asciugatrice","forno a microonde","aspirapolvere","ventilatore","condizionatore","termosifone","caldaia","scaldabagno","rubinetto","doccia","specchio","asciugamano","spazzolino","dentifricio","shampoo","profumo","deodorante","rasoio","forbici","ago e filo","bottoni","cerniera","lacci","sneakers","hoodie","cappellino","orologio","anello","collana","braccialetto","tatuaggio","piercing"],
+    hard: ["manoscritto","pergamena","inchiostro","calamaio","sigillo","ceralacca","bussola","astrolabio","clessidra","meridiana","pendolo","metronomo","diapason","archetto","plettro","capotasto","pedaliera","amplificatore","sintetizzatore","campionatore","sequencer","mixer","equalizzatore","compressore","riverbero","distorsore","wah wah","talkbox","vocoder","autotune","microfono a condensatore","asta microfonica","pop filter","cuffie da studio","monitor da studio","scheda audio","interfaccia","cavo jack","adattatore","trasformatore","generatore","batteria al litio","pannello solare","turbina","elica","ancora","timone","vela","remo","arpione","rete da pesca","lenza","esca","amo"]
+  },
+  "emozioni": {
+    base: ["nostalgia","bisogno","malinconia","euforia","ansia","panico","vergogna","orgoglio","gelosia","invidia","rabbia","rancore","perdono","gratitudine","solitudine","noia","apatia","indifferenza","empatia","compassione","tenerezza","desiderio","tentazione","ossessione","dipendenza","astinenza","ricaduta","guarigione","trauma","lutto","abbandono","rifiuto","accettazione","fiducia","diffidenza","sospetto","paranoia","insicurezza","autostima","vergogna tossica","senso di colpa","rimorso","rimpianto","speranza","disperazione","rassegnazione","resilienza","vulnerabilità","intimità","distanza","vicinanza","silenzio","confessione","segreto","bugia","verità"],
+    hard: ["dissociazione","depersonalizzazione","derealizzazione","anestesia emotiva","ipervigilanza","ruminazione","catastrofizzazione","somatizzazione","conversione","rimozione","negazione","proiezione","introiezione","scissione","idealizzazione","svalutazione","transfert","controtransfert","attaccamento","separazione","individuazione","differenziazione","integrazione","frammentazione","disintegrazione","annichilimento","estinzione","sopravvivenza","adattamento","maladattamento","compensazione","sublimazione","regressione","fissazione","inibizione","disinibizione","pulsione","libido","thanatos","eros","narcisismo","masochismo","sadismo","voyeurismo","esibizionismo","feticismo","perversione","trasgressione","proibizione","tabù","inconscio","rimosso","lapsus","atto mancato"]
+  },
+  "corpo": {
+    base: ["battito","respiro","sudore","brivido","pelle d'oca","cicatrici","tatuaggio","vene","arterie","polmoni","cuore","fegato","reni","stomaco","intestino","cervello","nervi","muscoli","ossa","articolazioni","tendini","legamenti","cartilagine","midollo","sangue","plasma","piastrine","globuli","anticorpi","ormoni","adrenalina","dopamina","serotonina","melatonina","cortisolo","testosterone","estrogeni","insulina","glicemia","pressione","febbre","infezione","infiammazione","allergia","asma","emicrania","vertigini","nausea","insonnia","sonnolenza","stanchezza cronica","dolore cronico","fisioterapia","riabilitazione"],
+    hard: ["anatomia","fisiologia","patologia","sintomatologia","diagnosi","prognosi","terapia","chirurgia","anestesia","rianimazione","intubazione","trasfusione","trapianto","donazione","espianto","autopsia","biopsia","istologia","citologia","ematologia","oncologia","cardiologia","neurologia","psichiatria","psicologia","psicoterapia","psicoanalisi","farmacologia","tossicologia","epidemiologia","immunologia","virologia","batteriologia","genetica","epigenetica","neuroscienze","neuroplasticità","sinapsi","neurone","assone","dendrite","neurotrasmettitore","recettore","sinaptogenesi","mielina","corteccia","ippocampo","amigdala","ipotalamo","talamo","cervelletto","tronco encefalico"]
+  },
+  "natura": {
+    base: ["vulcano","eruzione","lava","cenere","brace","fumo","nebbia","brina","grandine","fulmine","tuono","tempesta","uragano","tornado","alluvione","siccità","incendio","frana","terremoto","tsunami","marea","corrente","onda","schiuma","risacca","scogliera","spiaggia","duna","oasi","deserto","steppa","savana","giungla","foresta","bosco","radura","sorgente","cascata","ghiacciaio","iceberg","aurora boreale","eclissi","cometa","meteora","asteroide","orbita","gravità","atmosfera","stratosfera","ozono","effetto serra","riscaldamento globale","cambiamento climatico","biodiversità","estinzione","evoluzione","mutazione","selezione naturale","predatore","preda","parassita","simbionte"],
+    hard: ["tettonica","subduzione","orogenesi","erosione","sedimentazione","fossilizzazione","mineralizzazione","cristallizzazione","magma","basalto","granito","ossidiana","pomice","quarzo","ametista","smeraldo","rubino","zaffiro","diamante","perla","corallo","ambra","avorio","ebano","mogano","sequoia","baobab","mangrovia","felce","muschio","lichene","fungo","micelio","spora","polline","nettare","fotosintesi","clorofilla","respirazione cellulare","mitocondrio","ribosoma","lisosoma","vacuolo","citoplasma","membrana cellulare","nucleo","cromosoma","gene","allele","genotipo","fenotipo","dominanza","recessività","ibridazione","speciazione","filogenesi","ontogenesi"]
+  },
+  "notte": {
+    base: ["mezzanotte","sogno","insonnia","incubo","sogno lucido","paralisi del sonno","sonnambulismo","luna crescente","luna piena","stelle cadenti","via lattea","costellazione","zodiaco","oroscopo","tarocchi","astrologia","chiromanzia","cartomanzia","seduta spiritica","fantasma","demone","angelo","vampiro","lupo mannaro","strega","mago","alchimista","necromante","esorcista","possessione","maledizione","benedizione","preghiera","rosario","altare","candela","incenso","mirra","franchincenso","acqua santa","crocefisso","confessionale","pulpito","campanile","cimitero","cripta","mausoleo","epitaffio","requiem","messa da morto","veglia funebre","lutto","vedovanza","orfanezza"],
+    hard: ["escatologia","apocalisse","armageddon","giudizio universale","resurrezione","reincarnazione","metempsicosi","karma","nirvana","samsara","moksha","illuminazione","meditazione","contemplazione","estasi","mistica","teologia","demonologia","angelologia","esoterismo","occultismo","ermetismo","gnosticismo","cabalà","alchimia","astrologia giudiziaria","divinazione","profezia","oracolo","sibilla","pizia","augure","aruspice","necropoli","catacomba","ossario","reliquia","sindone","stimmate","levitazione","bilocazione","telepatia","chiaroveggenza","precognizione","retrocognizione","psicocinesi","ectoplasma","poltergeist","haunting","doppelgänger","alter ego","ombra junghiana","anima","animus","persona","sé"]
+  },
+  "inglesismi": {
+    base: ["beat","flow","show","bro","party","selfie","like","post","story","reel","live","online","chat","trend","brand","look","outfit","spoiler","crush","vibe","mood","hype","chill","ghosting","dating","follower","hashtag","caption","screenshot","password","streaming","gaming","level","boss","combo","skill","drop","top","club","street","crew","king","queen","baby","honey","money","cash","flash","crash","back","black","track","snack","pack","crack","stack","feedback","comeback","soundtrack","backpack","blackjack","weekend","shopping","meeting","training","parking","camping","jogging","fitness","workout","skincare","makeup","hairstyle","barber","tattoo","piercing","sneakers","hoodie","cargo","oversize","denim","vintage","retro","aesthetic","anime","manga","cosplay","fandom","stan","hater","troll","spam","block","mute","unfollow","close friends","finsta","dump","soft launch","hard launch","red flag","green flag","friendzone","situationship","talking stage","love bombing","gaslighting","overthinking","burnout","mindset","glow up","comfort zone","main character","plot twist","cliffhanger","binge watching","smart working","deadline","briefing","brainstorming","networking","multitasking","personal branding","content creator","influencer","engagement","reach","funnel","landing page","copywriting","storytelling","podcast","newsletter","webinar","masterclass","workshop","coworking","startup","business plan","budget","sponsor","partnership","merchandising","backstage","soundcheck","setlist","encore","featuring","remix","sample","loop","preset","plugin","mastering","autotune","beatmaker","producer","songwriter","ghostwriter","topline","hook","bridge","verse","chorus","intro","outro","skit","freestyle","cypher","battle","dissing","beef","shade","drip","swag","flex","gang","squad","bestie","bae"],
+    hard: ["doomscrolling","rage bait","clickbait","shadowban","cancel culture","call out","virtue signaling","greenwashing","pinkwashing","sportswashing","whitewashing","blackfishing","catfishing","doxxing","echo chamber","filter bubble","confirmation bias","cognitive dissonance","impostor syndrome","main character syndrome","fear of missing out","joy of missing out","digital detox","screen time","notification fatigue","quiet quitting","great resignation","job hopping","side hustle","passive income","digital nomad","remote working","work life balance","mental health day","engagement rate","conversion rate","return on investment","search engine optimization","pay per click","lifetime value","churn rate","retention","onboarding","headhunting","recruiting","employer branding","personal branding","content creator","influencer marketing","affiliate marketing","email marketing","growth hacking","product market fit","minimum viable product","pitch deck","elevator pitch","business model","revenue stream","cash flow","break even","burn rate","runway","valuation","due diligence","term sheet","cap table","stock options","vesting","cliff","golden parachute","golden handcuffs","poison pill","white knight","black knight","hostile takeover","leveraged buyout","management buyout","spin off","carve out","joint venture","strategic partnership","licensing deal","distribution deal","publishing deal","record deal","360 deal","advance","recoupment","royalty split","master ownership","sync placement","brand deal","sponsored post","paid partnership","gifted product","press trip","media kit","rate card","usage rights","exclusivity","deliverables","brief creativo","moodboard","storyboard","shot list","call sheet","location scouting","casting","fitting","hair and makeup","styling","wardrobe","set design","production design","art direction","creative direction","copywriting","art buying","talent management","booking agent","tour manager","road manager","front of house","back of house","sound engineer","lighting designer","stage manager","production manager","show caller","promoter","venue","capacity","sold out","encore","setlist","soundcheck","load in","load out","backline","rider tecnico","hospitality rider"]
+  },
+  "soldi": {
+    base: ["stipendio","affitto","mutuo","bollette","spesa","scontrino","fattura","ricevuta","bonifico","contanti","carta di credito","bancomat","conto corrente","risparmi","investimenti","azioni","obbligazioni","fondi","pensione","tfr","liquidazione","disoccupazione","cassa integrazione","reddito di cittadinanza","assegno unico","bonus","detrazioni","deduzioni","iva","irpef","imu","tari","canone rai","abbonamento","rata","interessi","usura","strozzino","debito","credito","fallimento","bancarotta","pignoramento","sfratto","occupazione","abusivismo","condono","sanatoria","catasto","ipoteca","rogito","compromesso","caparra","provvigione","agenzia immobiliare","notaio","commercialista","avvocato","consulente","broker","trader","speculatore","imprenditore","startup","business","marketing","pubblicità","sponsor","brand","logo","marchio","brevetto","copyright","royalty","licenza","contratto","clausola","penale","risarcimento","indennizzo","assicurazione","polizza","premio","franchigia","massimale"],
+    hard: ["capitalismo","neoliberismo","globalizzazione","delocalizzazione","outsourcing","downsizing","ristrutturazione aziendale","fusione","acquisizione","opa","quotazione in borsa","ipo","venture capital","private equity","hedge fund","derivati","futures","opzioni","swap","cds","titoli di stato","spread","rendimento","inflazione","deflazione","stagflazione","recessione","depressione","crisi finanziaria","bolla speculativa","crollo dei mercati","bank run","bailout","bail in","quantitative easing","tasso di interesse","politica monetaria","politica fiscale","debito pubblico","deficit","avanzo primario","pil","prodotto interno lordo","crescita economica","produttività","competitività","innovazione","ricerca e sviluppo","brevetti","proprietà intellettuale","marchi","diritti d'autore","siae","equo compenso","streaming royalties","sync licensing","publishing","master rights","360 deal","advance","recoupment","cross collateralization"]
+  }
 };
+
+/* Drop / parole libere: stessa materia, per difficoltà */
+function poolWords(tier){
+  var out=[];
+  Object.keys(MINUTE_POOLS).forEach(function(cat){
+    var p=MINUTE_POOLS[cat];
+    if(tier==="facile") out=out.concat(p.base.filter(function(w){return w.length<=10;}));
+    else if(tier==="difficile") out=out.concat(p.hard);
+    else out=out.concat(p.base,p.hard);
+  });
+  return out.filter(function(w,i){return out.indexOf(w)===i;});
+}
+var BANKS = { facile: poolWords("facile"), medio: poolWords("medio"), difficile: poolWords("difficile") };
+
+/* --- Famiglie di rima: italiano + inglesismi (suono come in Italia) --- */
+var FAMILIES = {
+  "-ore": ["cuore","dolore","amore","errore","valore","onore","rumore","sudore","splendore","sapore","colore","fiore","autore","motore","dottore","pastore","signore","favore","rigore","stupore","ardore","candore","livore","pallore","rossore","tepore","furore","fragore","bagliore","core","more"],
+  "-ita": ["vita","ferita","salita","gradita","partita","finita","infinita","smarrita","pentita","tradita","svanita","guarita","riuscita","fallita","proibita","scolpita","cucita","vestita","inseguita","fuggita","sparita","rapita","assopita","stordita","uscita"],
+  "-uta": ["caduta","perduta","venduta","battuta","bevuta","cresciuta","conosciuta","sconosciuta","temuta","voluta","dovuta","ricevuta","ritenuta","sostenuta","mantenuta","contenuta","avvenuta","seduta","tenuta","venuta"],
+  "-ento": ["momento","vento","sentimento","tormento","lamento","argento","cemento","spavento","talento","frammento","documento","monumento","pavimento","appartamento","giuramento","tradimento","pentimento","smarrimento","divertimento","appuntamento","argomento","strumento","alimento","condimento","vestimento","movimento","cambiamento","allontanamento","avvicinamento","allenamento","insegnamento","stento","contento","scontento","intento","attento","disattento","violento","lento","spento"],
+  "-are": ["mare","amare","cantare","ballare","sognare","volare","sperare","restare","guardare","ascoltare","respirare","lottare","brillare","bruciare","gelare","affogare","arrivare","scappare","tornare","gridare","altare","focolare","casolare","alveare","stellare","solare","lunare","polare","esemplare","particolare","spettacolare","crepuscolare","secolare","popolare","regolare","irregolare","singolare","affare","compare","scompare","appare","traspare"],
+  "-ino": ["bambino","cammino","destino","vicino","burattino","mattino","casino","vino","pino","giardino","assassino","clandestino","divino","marino","contadino","cittadino","pellegrino","mattutino","confino","bottino","vespertino","cristallino","argentino","bizantino","levantino","magrebino","andino","alpino","appennino","turchino","sottomarino","sopraffino","zuccherino","canterino","ballerino","tamburino","mandolino","violino","listino","scontrino","bollettino","giornalino","quadernino","taccuino","cartellino","postino","fattorino"],
+  "-ano": ["mano","lontano","piano","strano","umano","sovrano","vulcano","oceano","capitano","quotidiano","metropolitano","soprano","africano","americano","siciliano","villano","profano","arcano","sano","invano","urbano","suburbano","mondano","sovrumano","disumano","inumano","meridiano","pomeridiano","veterano","artigiano","cortigiano","provinciano","paesano","isolano","napoletano","romano","toscano","veneziano","messicano","brasiliano","peruviano","colombiano","cubano","dominicano","giamaicano","sciamano","talismano","divano","mezzosoprano","pantano","uragano"],
+  "-etto": ["tetto","petto","letto","difetto","rispetto","sospetto","progetto","concetto","affetto","effetto","biglietto","cassetto","giacchetto","berretto","sonetto","duetto","quartetto","muretto","vialetto","boschetto","quintetto","sestetto","libretto","foglietto","armadietto","specchietto","sorrisetto","pezzetto","oggetto","soggetto","rigetto","diletto","dispetto","perfetto","imperfetto","corretto","scorretto","diretto","indiretto"],
+  "-eto": ["segreto","discreto","concreto","completo","incompleto","obsoleto","desueto","mansueto","quieto","inquieto","irrequieto","analfabeto","alfabeto","divieto","veto","decreto","aceto","tappeto","roseto","uliveto","vigneto","frutteto","pineto","querceto","castagneto"],
+  "-ura": ["paura","natura","creatura","armatura","frattura","sutura","cultura","struttura","avventura","sventura","scrittura","pittura","scultura","censura","dittatura","temperatura","fessura","radura","pianura","altura","caricatura","miniatura","infrastruttura","sovrastruttura","architettura","letteratura","bassura","apertura","chiusura","copertura","rottura","cucitura","tessitura","orditura","filatura","coloritura","sfumatura","venatura","striatura","spaccatura","crepatura","incrinatura","saldatura","legatura","fasciatura","bendatura","medicatura"],
+  "-anza": ["speranza","distanza","costanza","ignoranza","arroganza","eleganza","abbondanza","mancanza","somiglianza","alleanza","lontananza","usanza","danza","stanza","creanza","temperanza","rimembranza","vacanza","fratellanza","padronanza","sembianza","incostanza","perseveranza","tolleranza","intolleranza","sorveglianza","vigilanza","militanza","importanza","rilevanza","risonanza","dissonanza","assonanza","consonanza","alternanza","ridondanza","esuberanza","stravaganza"],
+  "-enza": ["presenza","assenza","coscienza","pazienza","violenza","resistenza","esistenza","differenza","indifferenza","intelligenza","esperienza","conoscenza","potenza","impotenza","decadenza","rinascenza","effervescenza","trasparenza","apparenza","decenza","indecenza","innocenza","credenza","diffidenza","confidenza","evidenza","provvidenza","coincidenza","incidenza","residenza","presidenza","precedenza","discendenza","ascendenza","dipendenza","indipendenza","interdipendenza","corrispondenza","tendenza","controtendenza","accoglienza","benevolenza","malevolenza","sonnolenza","indolenza","insolenza","turbolenza","virulenza","opulenza"],
+  "-ione": ["passione","illusione","ossessione","confessione","rivoluzione","evoluzione","distorsione","attrazione","emozione","devozione","tentazione","maledizione","benedizione","resurrezione","dissociazione","simulazione","proiezione","riflessione","percezione","intuizione","compulsione","repulsione","espulsione","convulsione","avversione","perversione","conversione","inversione","immersione","sommersione","emersione","dispersione","compressione","depressione","espressione","impressione","oppressione","repressione","soppressione","pressione","tensione","distensione","estensione","sospensione","comprensione","incomprensione","apprensione","propensione","ascensione","trasgressione","aggressione","regressione","progressione","diggressione","professione","possessione","successione","secessione","concessione","intercessione","processione","compassione","missione","ammissione","dimissione","emissione","trasmissione","sottomissione","commissione","omissione","remissione","scissione","decisione","incisione","precisione","divisione","revisione","supervisione","televisione","visione","delusione","disillusione","allusione","elusione","collusione","esclusione","inclusione","conclusione","preclusione","occlusione","diffusione","infusione","trasfusione","confusione","fusione","effusione","profusione"],
+  "-aggio": ["viaggio","coraggio","messaggio","personaggio","paesaggio","linguaggio","oltraggio","salvataggio","pedaggio","ancoraggio","montaggio","missaggio","tatuaggio","passaggio","vantaggio","svantaggio","ingranaggio","miraggio","villaggio","omaggio","smontaggio","rimontaggio","doppiaggio","sottotitolaggio","arbitraggio","pellegrinaggio","eremitaggio","vassallaggio","equipaggio","bagaglio","cabotaggio","spionaggio","sabotaggio","riciclaggio","stoccaggio","imballaggio","assemblaggio","rodaggio","drenaggio","massaggio","lavaggio"],
+  "-ella": ["stella","bella","sorella","cappella","sentinella","cittadella","fiammella","novella","ribella","modella","cartella","padella","scodella","rotella","manovella","finestrella","passerella","mortadella","tarantella","cancella","gonnella","bretella","cappella","sentinella","cittadella","fiammella","novella","ribella","modella","cartella"],
+  "-illa": ["scintilla","pupilla","argilla","villa","favilla","mantilla","quadrilla","camomilla","gorilla","tequila","vanilla","aquila"],
+  "-iglia": ["famiglia","meraviglia","conchiglia","bottiglia","maniglia","caviglia","sopracciglia","ciglia","briglia","griglia","tovaglia","medaglia","battaglia","muraglia","canaglia","sbirraglia","gentaglia","plebaglia","marmaglia","teppaglia","flottiglia","squadriglia","pattuglia","vaglia","taglia","maglia","paglia","scaglia","quaglia","soglia","voglia","doglia","spoglia","foglia"],
+  "-otto / -utto": ["cappotto","rotto","sotto","botto","otto","cotto","dotto","prodotto","condotto","ridotto","corrotto","interrotto","distrutto","costrutto","soprattutto","dappertutto","asciutto","frutto","lutto","brutto","salotto","risotto","biscotto","cerotto","merlotto","otto","cappotto","rotto","sotto","botto","cotto","dotto"],
+  "-egno": ["disdegno","segno","regno","impegno","disegno","sdegno","contegno","ingegno","legno","sostegno","pegno","ritegno","disimpegno","contrassegno","insegno","consegno","assegno","rassegno","disdegno","segno","regno","impegno","disegno","sdegno"],
+  "-orno": ["giorno","intorno","contorno","soggiorno","forno","corno","scorno","adorno","ritorno","buongiorno","mezzogiorno","giorno","intorno","contorno","soggiorno","forno","corno","scorno","adorno","ritorno"],
+  "-ume / -umo": ["fiume","lume","volume","costume","acume","bitume","legume","albume","cardume","presume","assume","riassume","allume","fumo","profumo","consumo","presumo","assumo","riassumo","desumo"],
+  "-ale": ["finale","normale","speciale","segnale","ospedale","tribunale","giornale","canale","animale","capitale","mortale","immortale","legale","illegale","banale","originale","artificiale","virtuale","rituale","ancestrale","naturale","culturale","sociale","morale","immorale","personale","professionale","nazionale","internazionale","universale","globale","locale","regionale","comunale","provinciale","statale","federale","imperiale","reale","surreale","ideale","materiale","spirituale","sessuale","sensuale","rituale","abituale","eventuale","graduale","puntuale","manuale","visuale","audiovisivo"],
+  "-ile": ["fragile","docile","ostile","fertile","sterile","mobile","immobile","invisibile","possibile","impossibile","sensibile","credibile","terribile","orribile","sottile","civile","incivile","gentile","virile","infantile","senile","giovanile","maschile","femminile","nobile","ignobile","umile","servile","mercantile",],
+  "-oso": ["silenzioso","pericoloso","misterioso","luminoso","velenoso","ambizioso","geloso","orgoglioso","furioso","curioso","prezioso","contagioso","ansioso","glorioso","pietoso","amoroso","doloroso","gioioso","noioso","fastidioso","odioso","invidioso","superstizioso","religioso","scrupoloso","meticoloso","rigoroso","vigoroso","caloroso","rumoroso","fragoroso",],
+  "-ivo": ["vivo","cattivo","motivo","arrivo","emotivo","istintivo","distruttivo","costruttivo","obiettivo","soggettivo","collettivo","definitivo","primitivo","fuggitivo","creativo","innovativo","alternativo","provocativo","evocativo","narrativo","argomentativo","persuasivo","seduttivo","attrattivo","repulsivo","compulsivo","ossessivo","depressivo","aggressivo","passivo","attivo","reattivo","proattivo"],
+  "-ace": ["pace","capace","audace","vorace","tenace","fallace","efficace","fugace","verace","mendace","perspicace","sagace","loquace","pugnace","minace","rapace","salace","procace","vivace","pertinace","contumace",],
+  "-oce": ["voce","veloce","feroce","atroce","croce","precoce","nuoce","cuoce"],
+  "-uce": ["luce","conduce","produce","seduce","riduce","traduce","introduce","contraluce","luce","conduce","produce","seduce","riduce","traduce","introduce","contraluce","luce","conduce"],
+  "-ice": ["radice","cicatrice","felice","infelice","appendice","direttrice","imperatrice","seduttrice","calcolatrice","radice","cicatrice","felice","infelice","appendice","direttrice","imperatrice","seduttrice"],
+  "-ezza": ["bellezza","tristezza","amarezza","dolcezza","durezza","purezza","stanchezza","giovinezza","certezza","incertezza","grandezza","debolezza","fortezza","carezza","ebbrezza","altezza","bassezza","lunghezza","larghezza","spessezza","finezza","grossezza","magrezza","grassezza","vecchiezza","saggezza","scaltrezza","destrezza","prontezza","lentezza",],
+  "-izia": ["giustizia","ingiustizia","malizia","notizia","amicizia","inimicizia","avarizia","pigrizia","primizia","letizia","mestizia","giustizia","ingiustizia","malizia","notizia","amicizia","inimicizia","avarizia","pigrizia"],
+  "-eria": ["periferia","galleria","batteria","libreria","osteria","trattoria","lavanderia","profumeria","gioielleria","artiglieria","fanteria","cavalleria","miseria","materia","arteria","periferia","galleria","batteria","libreria","osteria","trattoria","lavanderia","profumeria"],
+  "-ia": ["nostalgia","bisogno","malinconia","apatia","empatia","bugia","magia","poesia","follia","gelosia","ipocrisia","democrazia","anarchia","utopia","distopia","armonia","sinfonia","elegia","profezia","alchimia","anatomia","autonomia","economia","filosofia","teologia","mitologia","psicologia","tecnologia","fotografia","biografia","autobiografia","nostalgia","bisogno","malinconia","apatia","empatia","bugia","magia","poesia","follia"],
+  "-aio": ["acciaio","telaio","vespaio","guaio","operaio","fornaio","calzolaio","libraio","fioraio","macellaio","pagliaio","granaio","solaio","mortaio","acciaio","telaio","vespaio","guaio","operaio","fornaio","calzolaio","libraio"],
+  "-atto": ["fatto","patto","tratto","ritratto","contratto","distratto","astratto","contatto","impatto","riscatto","piatto","matto","gatto","scatto","baratto","misfatto","artefatto","fatto","patto","tratto","ritratto","contratto","distratto","astratto","contatto"],
+  "-itto": ["diritto","delitto","conflitto","affitto","scritto","manoscritto","proscritto","descritto","prescritto","trafitto","sconfitto","zitto","dritto","fitto","diritto","delitto","conflitto","affitto","scritto","manoscritto","proscritto","descritto"],
+  "-ico": ["amico","nemico","antico","pudico","magico","tragico","comico","ironico","meccanico","organico","panico","titanico","vulcanico","oceanico","satanico","angelico","diabolico","malinconico","nostalgico","poetico","profetico","estetico","magnetico","elettrico","simmetrico","geometrico","ermetico","frenetico","patetico","apatico","empatico","automatico","drammatico","enigmatico","carismatico","pragmatico","diplomatico","fanatico","lunatico"],
+  "-ago": ["mago","lago","ago","drago","presago","vago","pago","indago","divago","naufrago","sarcofago","antropofago","mago","lago","ago","drago","presago","vago","pago","indago"],
+  "-ogo": ["luogo","dialogo","monologo","catalogo","decalogo","epilogo","prologo","psicologo","teologo","filologo","archeologo","biologo","sociologo","criminologo","luogo","dialogo","monologo","catalogo","decalogo","epilogo","prologo","psicologo"],
+  "-ondo": ["mondo","fondo","profondo","secondo","rotondo","moribondo","vagabondo","giocondo","immondo","fecondo","infecondo","sprofondo","affondo","rispondo","nascondo","confondo","diffondo","mondo","fondo","profondo","secondo","rotondo","moribondo","vagabondo","giocondo"],
+  "-ando": ["comando","contrabbando","rimando","domando","urlando","cantando","ballando","sognando","aspettando","guardando","ascoltando","respirando","tremando","sanguinando","brillando","bruciando","gelando","comando","contrabbando","rimando","domando","urlando","cantando","ballando"],
+  "-endo": ["crescendo","tremendo","orrendo","stupendo","comprendendo","difendendo","pretendendo","scendendo","salendo","cadendo","perdendo","vincendo","piangendo","ridendo","vivendo","morendo","nascendo","conoscendo","crescendo","tremendo","orrendo","stupendo","comprendendo","difendendo","pretendendo","scendendo"],
+  "-anto": ["pianto","canto","santo","incanto","disincanto","rimpianto","schianto","accanto","intanto","soltanto","quanto","tanto","manto","vanto","affranto","infranto","pianto","canto","santo","incanto","disincanto","rimpianto","schianto","accanto"],
+  "-into": ["istinto","distinto","indistinto","dipinto","labirinto","recinto","vinto","convinto","spinto","respinto","estinto","tinto","finto","quinto","istinto","distinto","indistinto","dipinto","labirinto","recinto","vinto","convinto"],
+  "-onte": ["ponte","monte","fronte","fonte","orizzonte","conte","visconte","rinoceronte","mastodonte","camaleonte","Caronte","ponte","monte","fronte","fonte","orizzonte","conte","visconte","rinoceronte"],
+  "-orto": ["morto","porto","torto","storto","aborto","conforto","sconforto","accorto","risorto","sporto","trasporto","rapporto","supporto","sopporto","riporto","assorto","distorto","contorto","morto","porto","torto","storto","aborto","conforto","sconforto","accorto"],
+  "-erto": ["certo","incerto","deserto","aperto","coperto","scoperto","esperto","inesperto","offerto","sofferto","concerto","inserto","certo","incerto","deserto","aperto","coperto","scoperto","esperto","inesperto"],
+  "-ardo": ["sguardo","bastardo","codardo","testardo","bugiardo","infingardo","ritardo","traguardo","riguardo","stendardo","ghepardo","leopardo","petardo","baluardo","vegliardo","sguardo","bastardo","codardo","testardo","bugiardo","infingardo","ritardo","traguardo"],
+  "-ordo / -orso": ["ricordo","accordo","disaccordo","bordo","sordo","ingordo","balordo","rimorso","morso","corso","percorso","soccorso","discorso","ricorso","trascorso"],
+  "-alto": ["salto","assalto","risalto","smalto","contralto","basalto","cobalto","asfalto","ribalto","esalto","salto","assalto","risalto","smalto","contralto","basalto","cobalto","asfalto"],
+  "-olto": ["scelto","sciolto","svelto","colto","incolto","raccolto","accolto","disciolto","assolto","risolto","travolto","rivolto","sconvolto","sepolto","scelto","sciolto","svelto","colto","incolto","raccolto","accolto","disciolto"],
+  "-esta": ["festa","testa","tempesta","protesta","richiesta","foresta","onesta","disonesta","modesta","molesta","cresta","vesta","cesta","mesta","funesta","indigesta","manifesta","festa","testa","tempesta","protesta","richiesta","foresta","onesta","disonesta"],
+  "-ista": ["artista","protagonista","antagonista","egoista","altruista","ottimista","pessimista","realista","surrealista","giornalista","pianista","chitarrista","batterista","vocalist","stylist","conquista","vista","rivista","intervista","lista","pista","artista","protagonista","antagonista","egoista","altruista","ottimista","pessimista","realista"],
+  "-asta": ["basta","pasta","casta","vasta","guasta","entusiasta","iconoclasta","cineasta","ginnasta","dinasta","nefasta","rimasta","sovrasta","contrasta","devasta","basta","pasta","casta","vasta","guasta","entusiasta","iconoclasta","cineasta"],
+  "-osta": ["costa","posta","risposta","proposta","composta","scomposta","imposta","esposta","nascosta","accosta","tosta","crosta","sosta","apposta","costa","posta","risposta","proposta","composta","scomposta","imposta","esposta"],
+  "-amma": ["mamma","fiamma","dramma","programma","telegramma","anagramma","epigramma","gamma","mamma","fiamma","dramma","programma","telegramma","anagramma","epigramma","gamma","mamma","fiamma"],
+  "-ama": ["trama","lama","fama","brama","chiama","ama","proclama","reclama","infama","diffama","ricama","panorama","trama","lama","fama","brama","chiama","ama","proclama","reclama"],
+  "-ema": ["tema","problema","sistema","schema","poema","teorema","diadema","emblema","crema","suprema","estrema","blasfema","tema","problema","sistema","schema","poema","teorema","diadema","emblema"],
+  "-ima": ["prima","rima","clima","stima","autostima","cima","lima","lacrima","vittima","ottima","pessima","massima","minima","legittima","intima","anonima","prima","rima","clima","stima","autostima","cima","lima","lacrima"],
+  "-asma / -asmo": ["fantasma","plasma","miasma","ectoplasma","protoplasma","cataplasma","entusiasmo","sarcasmo","orgasmo","spasmo","marasma"],
+  "-ame": ["fame","esame","legname","bestiame","pollame","sciame","ricame","proclame","infame","diffame","reclame","salame","rame","trame","brame","fame","esame","legname","bestiame","pollame","sciame","ricame","proclame"],
+  "-ime": ["regime","sublime","opprime","deprime","reprime","esprime","comprime","imprime","dirime","regime","sublime","opprime","deprime","reprime","esprime","comprime","imprime"],
+  "-à": ["città","verità","libertà","pietà","metà","già","età","realtà","sincerità","vulnerabilità","università","pubblicità","notorietà","eredità","povertà","dignità","lealtà","fedeltà","crudeltà","immortalità","eternità","identità","città","verità","libertà","pietà","metà","già","età","realtà"],
+  "-è": ["perché","caffè","né","sé","cliché","blasé","rosé","touché","démodé","canapè","bignè","purè","soufflé","cabaret","bouquet","chalet","coupé","perché","caffè","né","sé","cliché","blasé","rosé","touché"],
+  "-u": ["blue","true","crew","view","new","tattoo","déjà vu","tu","giù","blu","più","menu","tribù","virtù","gioventù","schiavitù","you","blue","true","crew","view","new","tattoo","déjà vu"],
+  /* inglesismi in uso in Italia, per suono finale */
+  "-ow": ["flow","show","slow","bro","glow","low","però","sarò","andrò","verrò","farò","dirò","lo so","flow","show","slow","bro","glow","low","però","sarò"],
+  "-ait": ["light","night","fight","flight","highlight","spotlight","moonlight","midnight","alright","insight","tonight","rewrite","dynamite","light","night","fight","flight","highlight","spotlight","moonlight","midnight"],
+  "-ash": ["cash","flash","crash","trash","splash","smash","dash","backlash","whiplash","cash","flash","crash","trash","splash","smash","dash","backlash"],
+  "-ek": ["back","black","track","snack","pack","crack","stack","comeback","soundtrack","feedback","backpack","hijack","blackjack","back","black","track","snack","pack","crack","stack","comeback"],
+  "-ing": ["king","ring","swing","bling","feeling","meeting","training","streaming","gaming","shopping","scrolling","ghosting","parking","branding","marketing","dating","chilling","overthinking","multitasking","brainstorming","king","ring","swing","bling","feeling","meeting","training","streaming"],
+  "-eim": ["game","fame","name","flame","shame","same","lane","pain","rain","main","brain","chain","train","insane","campaign","champagne","domain","remain","explain","refrain","game","fame","name","flame","shame","same","lane","pain"],
+  "-ais": ["ice","price","nice","vice","paradise","sacrifice","device","advice","precise","disguise","sunrise","enterprise","ice","price","nice","vice","paradise","sacrifice","device","advice"],
+  "-aib": ["vibe","tribe","alive","survive","drive","five","arrive","revive","vibe","tribe","alive","survive","drive","five","arrive","revive","vibe","tribe"],
+  "-aid": ["side","ride","hide","pride","guide","outside","inside","landslide","divide","collide","decide","side","ride","hide","pride","guide","outside","inside","landslide"],
+  "-ud": ["mood","good","hood","blood","flood","understood","childhood","brotherhood","neighborhood","mood","good","hood","blood","flood","understood","childhood","brotherhood"],
+  "-ill": ["skill","chill","drill","thrill","kill","still","will","uphill","downhill","skill","chill","drill","thrill","kill","still","will","uphill"],
+  "-ail": ["style","freestyle","lifestyle","profile","meanwhile","exile","detail","email","cocktail","thumbnail","blackmail","voicemail","ponytail","fairytale"],
+  "-ok": ["block","clock","rock","lock","shock","stock","roadblock","deadlock","padlock","unlock","gridlock","block","clock","rock","lock","shock","stock","roadblock","deadlock"],
+  "-op": ["top","drop","pop","shop","stop","flop","hip-hop","rooftop","backdrop","non-stop","workshop","coffee shop","lollipop","top","drop","pop","shop","stop","flop","hip-hop","rooftop"],
+  "-it": ["beat","street","feat","heat","repeat","hit","fit","split","outfit","profit","legit","submit","admit","commit","elite","delete","compete","concrete","beat","street","feat","heat","repeat","hit","fit","split"],
+  "-ei": ["day","way","play","stay","pray","replay","okay","birthday","holiday","anyway","display","delay","betray","halfway","runaway","getaway","someday","yesterday","DJ","day","way","play","stay","pray","replay","okay","birthday"],
+  "-ain": ["shine","line","fine","online","deadline","baseline","headline","design","sign","wine","mine","divine","combine","define","decline","recline","underline","storyline","punchline","timeline","offline","moonshine","sunshine","valentine","shine","line","fine","online","deadline","baseline","headline","design"],
+  "-aier": ["fire","desire","higher","liar","empire","wire","entire","inspire","retire","admire","require","acquire","bonfire","crossfire","wildfire","amplifier","fire","desire","higher","liar","empire","wire","entire","inspire"],
+  "-auer": ["power","flower","shower","tower","hour","sour","devour","sunflower","superpower","willpower","horsepower","power","flower","shower","tower","hour","sour","devour","sunflower"],
+  "-evel": ["level","devil","rebel","travel","gravel","unravel","next level","marvel","novel","shovel"],
+  "-i": ["free","money","honey","funny","city","party","story","glory","enemy","energy","melody","therapy","memory","victory","history","mystery","misery","jealousy","legacy","fantasy","ecstasy","così","free","money","honey","funny","city","party","story","glory"],
+  "-ong": ["song","wrong","long","strong","along","belong","lifelong","headstrong","sing-along","song","wrong","long","strong","along","belong","lifelong","headstrong"],
+  "-art": ["heart","start","part","art","smart","apart","restart","sweetheart","counterpart","broken heart","pop art","heart","start","part","art","smart","apart","restart","sweetheart"],
+  "-av / -af": ["love","above","glove","dove","tough","enough","rough","bluff","stuff","shove","love","above","glove","dove","tough","enough","rough","bluff"],
+  "-eik": ["fake","take","shake","break","awake","mistake","earthquake","heartbreak","snowflake","keepsake","remake","outbreak","handshake","fake","take","shake","break","awake","mistake","earthquake","heartbreak"],
+  "-oul": ["soul","control","roll","goal","whole","patrol","bankroll","rock'n'roll","self-control","hole","stole","pole","scroll","troll","enroll","soul","control","roll","goal","whole","patrol","bankroll","rock'n'roll"],
+  "-ear": ["fear","tear","near","clear","disappear","frontier","atmosphere","engineer","volunteer","pioneer","souvenir","interfere","persevere","year","here","dear","fear","tear","near","clear","disappear","frontier","atmosphere","engineer"],
+  "-or": ["more","core","lore","floor","door","before","encore","folklore","hardcore","metaphor","war","score","ignore","explore","restore","adore","implore","outdoor","indoor","dancefloor","more","core","lore","floor","door","before","encore","folklore"],
+  "-an": ["run","sun","gun","fun","done","one","begun","shotgun","outrun","overrun","undone","someone","anyone","everyone","son","won","none","run","sun","gun","fun","done","one","begun","shotgun"],
+  "-aun": ["down","town","crown","brown","breakdown","downtown","shutdown","countdown","meltdown","lockdown","sundown","showdown","down","town","crown","brown","breakdown","downtown","shutdown","countdown"],
+  "-aund": ["sound","ground","around","found","underground","background","profound","rebound","surround","compound","spellbound","homebound","sound","ground","around","found","underground","background","profound","rebound"],
+  "-ip": ["trip","flip","clip","drip","skip","slip","grip","whip","script","partnership","relationship","friendship","leadership","membership","censorship","worship","trip","flip","clip","drip","skip","slip","grip","whip"],
+  "-il": ["real","feel","deal","heal","steal","reveal","appeal","ideal","surreal","ordeal","conceal","wheel","steel","meal","seal","real","feel","deal","heal","steal","reveal","appeal","ideal"],
+  "-eis": ["face","place","race","space","chase","grace","embrace","interface","marketplace","disgrace","replace","erase","showcase","suitcase","staircase","birthplace","face","place","race","space","chase","grace","embrace","interface"],
+  "-eig": ["stage","cage","page","rage","age","engage","backstage","teenage","rampage","outrage","wage","stage","cage","page","rage","age","engage","backstage","teenage"],
+  "-im": ["dream","team","stream","scream","scheme","extreme","mainstream","daydream","redeem","esteem","supreme","theme","meme","cream","beam","dream","team","stream","scream","scheme","extreme","mainstream","daydream"],
+  "-ik": ["speak","weak","peak","seek","unique","critique","physique","technique","boutique","antique","mystique","week","sneak","leak","freak","geek","bleak","speak","weak","peak","seek","unique","critique","physique","technique"],
+  "-uk": ["look","book","hook","took","cookbook","overlook","notebook","shook","crook","nook","look","book","hook","took","cookbook","overlook","notebook","shook"],
+  "-ol": ["call","fall","wall","ball","hall","recall","overall","waterfall","install","protocol","alcohol","small","tall","all","downfall","firewall","paywall","nightfall","call","fall","wall","ball","hall","recall","overall","waterfall"],
+  "-est": ["best","test","guest","rest","west","request","manifest","protest","contest","chest","nest","quest","invest","arrest","midwest","best","test","guest","rest","west","request","manifest","protest"],
+  "-ist": ["list","twist","wrist","exist","resist","playlist","artist","persist","insist","consist","fist","mist","dismiss","abyss","list","twist","wrist","exist","resist","playlist","artist","persist"],
+  "-ast": ["fast","last","past","cast","broadcast","contrast","outcast","forecast","overcast","blast","vast","iconoclast","fast","last","past","cast","broadcast","contrast","outcast","forecast"],
+  "-ark": ["dark","park","mark","spark","shark","remark","landmark","benchmark","watermark","arc","stark","embark","dark","park","mark","spark","shark","remark","landmark","benchmark"],
+  "-on": ["alone","phone","zone","stone","tone","clone","microphone","headphones","ringtone","milestone","cornerstone","unknown","overthrown","home","chrome","dome","syndrome","tombstone","alone","phone","zone","stone","tone","clone","microphone","headphones"],
+  "-aim": ["time","rhyme","crime","climb","prime","lifetime","overtime","meantime","summertime","dime","sublime","paradigm","time","rhyme","crime","climb","prime","lifetime","overtime","meantime"],
+  "-ess": ["stress","press","dress","success","excess","process","access","address","progress","confess","express","impress","suppress","bless","guess","mess","less","business","fitness","witness","darkness","madness","sadness","kindness","blindness","emptiness","loneliness","happiness","stress","press","dress","success","excess","process","access","address"],
+  "-eiv": ["save","wave","brave","grave","slave","behave","cave","pave","crave","engrave","microwave","heatwave","shockwave","soundwave","brainwave","save","wave","brave","grave","slave","behave","cave","pave"],
+  "-eit": ["wait","fate","gate","late","state","create","relate","debate","translate","elevate","celebrate","hesitate","dedicate","motivate","great","straight","weight","eight","date","hate","plate","skate","update","soulmate","roommate","checkmate","wait","fate","gate","late","state","create","relate","debate"],
+  "-eiz": ["praise","raise","phase","gaze","maze","haze","blaze","amaze","paraphrase","always","highways","sideways","nowadays","praise","raise","phase","gaze","maze","haze","blaze","amaze"],
+  "-ouz": ["close","chose","rose","pose","expose","compose","propose","suppose","flows","shows","knows","grows","blows","overdose","diagnose","morose","close","chose","rose","pose","expose","compose","propose","suppose"],
+  "-uz": ["choose","lose","bruise","cruise","muse","fuse","confuse","refuse","accuse","excuse","news","views","shoes","blues","clues","tattoos","choose","lose","bruise","cruise","muse","fuse","confuse","refuse"],
+  "-is": ["kiss","miss","bliss","abyss","dismiss","reminisce","this","dis","swiss","amiss","kiss","miss","bliss","abyss","dismiss","reminisce","this","dis"],
+  "-ot": ["hot","spot","shot","plot","forgot","jackpot","snapshot","hotspot","dot","lot","knot","robot","mascot","apricot","hot","spot","shot","plot","forgot","jackpot","snapshot","hotspot"],
+  "-at": ["hat","flat","chat","combat","format","diplomat","aristocrat","bureaucrat","copycat","stat","brat","hat","flat","chat","combat","format","diplomat","aristocrat","bureaucrat"],
+  "-et": ["set","bet","let","get","forget","regret","silhouette","cigarette","cassette","jet","net","sweat","threat","debt","alphabet","internet","outlet","reset","preset","mindset","offset","upset","set","bet","let","get","forget","regret","silhouette","cigarette"],
+  "-ut": ["cut","shut","gut","nut","but","what","shortcut","haircut","uppercut","strut","rut","glut","cut","shut","gut","nut","but","what","shortcut","haircut"],
+  "-ed": ["head","dead","red","said","instead","ahead","widespread","bed","bread","thread","spread","dread","misread","overhead","street cred","head","dead","red","said","instead","ahead","widespread","bed"],
+  "-en": ["men","again","when","then","ten","amen","children","citizen","oxygen","hydrogen","alien","written","hidden","forbidden","driven","given","heaven","seven","eleven","weapon","lesson","session","men","again","when","then","ten","amen","children","citizen"],
+  "-escion": ["obsession","confession","expression","impression","depression","possession","progression","regression","aggression","obsession","confession","expression","impression","depression","possession","progression"],
+  "-ascion": ["passion","fashion","compassion","reaction","action","fraction","attraction","distraction","satisfaction","interaction","transaction","production","seduction","reduction","introduction","destruction","construction","instruction","obstruction","passion","fashion","compassion","reaction","action","fraction","attraction","distraction"],
+  "-over": ["over","cover","lover","discover","recover","undercover","hangover","makeover","takeover","crossover","game over","leftover","pushover","moreover","clover","rover","over","cover","lover","discover","recover","undercover","hangover","makeover"],
+  "-ever": ["never","forever","whatever","ever","however","whenever","wherever","whoever","clever","endeavor","sever","lever","fever","believer","achiever","receiver","deceiver","never","forever","whatever","ever","however","whenever","wherever","whoever"],
+  "-eitor": ["creator","elevator","escalator","calculator","generator","operator","dictator","spectator","commentator","illustrator","later","greater","hater","traitor","debater","skater","waiter","alligator","refrigerator","ventilator","simulator","emulator","regulator","manipulator","creator","elevator","escalator","calculator","generator","operator","dictator","spectator"]
+};
+var EN_FAMILIES = ["-ow","-ait","-ash","-ek","-ing","-eim","-ais","-aib","-aid","-ud","-ill","-ail","-ok","-op","-it","-ei","-ain","-aier","-auer","-evel","-i","-u","-ong","-art","-av / -af","-eik","-oul","-ear","-or","-an","-aun","-aund","-ip","-il","-eis","-eig","-im","-ik","-uk","-ol","-est","-ist","-ast","-ark","-on","-aim","-ess","-eiv","-eit","-eiz","-ouz","-uz","-is","-ot","-at","-et","-ut","-ed","-en","-escion","-ascion","-over","-ever","-eitor"];
+/* dedupe inside each family, keep order */
+Object.keys(FAMILIES).forEach(function(f){
+  FAMILIES[f]=FAMILIES[f].filter(function(w,i){return FAMILIES[f].indexOf(w)===i;});
+});
 
 var THEMES = [
-  {name:"Quanto vale una vita?", words:["vita","prezzo","bomba","contratto","pace","guerra","coscienza","silenzio","sangue","denaro","mercato","tariffa","listino","scontrino","destino","giudizio","verità","bugia","paura","coraggio"]},
-  {name:"Maschere", words:["maschera","specchio","sguardo","pelle","cuore","petto","occhi","vulnerabile","armatura","crepa","verità","bugia","abbraccio","bacio","distanza","vicinanza","intimità","paura","fiducia","caduta"]},
-  {name:"Sommerso", words:["acqua","profondo","superficie","respiro","affogare","risalire","marea","corrente","abisso","silenzio","pressione","buio","luce","ancora","naufragio","speranza","ossigeno","polmoni","onda","riva"]},
-  {name:"L'artista che lavora", words:["scuola","classe","alunni","studio","notte","tempo","rubato","sogno","stipendio","affitto","bollette","fatica","passione","palco","microfono","quaderno","penna","sveglia","treno","ritorno"]},
-  {name:"Notte in studio", words:["studio","mixer","cuffie","frequenza","riverbero","campione","strofa","ritornello","caffè","insonnia","alba","schermo","tastiera","batteria","basso","voce","take","master","silenzio","neon"]},
-  {name:"Periferia", words:["quartiere","palazzo","cortile","cemento","semaforo","marciapiede","citofono","ringhiera","autobus","stazione","nebbia","lampione","asfalto","ruggine","balcone","finestra","grigio","colore","speranza","fuga"]},
-  {name:"Faen", words:["luna","crescente","viola","ombra","ghigno","denti","perla","simbionte","voce","testa","spalla","specchio","demone","angelo","metà","identità","segreto","notte","eclissi","risveglio"]},
-  {name:"Amore e veleno", words:["bacio","pelle","veleno","antidoto","desiderio","tentazione","peccato","confessione","gelosia","ossessione","abbraccio","distanza","ritorno","addio","promessa","tradimento","perdono","cuore","sangue","febbre"]}
+  {name:"Quanto vale una vita?", words:["vita","prezzo","bomba","contratto","pace","guerra","coscienza","silenzio","sangue","denaro","mercato","tariffa","listino","scontrino","destino","giudizio","verità","bugia","paura","coraggio","cash","price","budget","business","brand","deal","profit","sponsor","listino prezzi","tariffario","sconto","saldo","black friday","outlet","vetrina","etichetta"]},
+  {name:"Maschere", words:["maschera","specchio","sguardo","pelle","cuore","petto","occhi","vulnerabile","armatura","crepa","verità","bugia","abbraccio","bacio","distanza","vicinanza","intimità","paura","fiducia","caduta","filter","selfie","profile","avatar","fake","real","story","close friends","finsta","dump","soft launch","hard launch"]},
+  {name:"Sommerso", words:["acqua","profondo","superficie","respiro","affogare","risalire","marea","corrente","abisso","silenzio","pressione","buio","luce","ancora","naufragio","speranza","ossigeno","polmoni","onda","riva","deep","pressure","dive","sink","float","wave","tide","underwater","breathless","drowning"]},
+  {name:"L'artista che lavora", words:["scuola","classe","alunni","studio","notte","tempo","rubato","sogno","stipendio","affitto","bollette","fatica","passione","palco","microfono","quaderno","penna","sveglia","treno","ritorno","deadline","burnout","smart working","meeting","briefing","multitasking","overthinking","comfort zone","glow up","mindset"]},
+  {name:"Notte in studio", words:["studio","mixer","cuffie","frequenza","riverbero","campione","strofa","ritornello","caffè","insonnia","alba","schermo","tastiera","batteria","basso","voce","take","master","silenzio","neon","beat","loop","sample","preset","plugin","bounce","mix","autotune","topline","hook","bridge","verse","chorus","intro","outro","skit","freestyle","cypher"]},
+  {name:"Periferia", words:["quartiere","palazzo","cortile","cemento","semaforo","marciapiede","citofono","ringhiera","autobus","stazione","nebbia","lampione","asfalto","ruggine","balcone","finestra","grigio","colore","speranza","fuga","block","street","crew","hood","gang","squad","drip","swag","flex","sneakers","hoodie","cargo","oversize"]},
+  {name:"Faen", words:["luna","crescente","viola","ombra","ghigno","denti","perla","simbionte","voce","testa","spalla","specchio","demone","angelo","metà","identità","segreto","notte","eclissi","risveglio","dark","moonlight","shadow","monster","demon","angel","soul","spirit","ghost","haunting"]},
+  {name:"Amore e veleno", words:["bacio","pelle","veleno","antidoto","desiderio","tentazione","peccato","confessione","gelosia","ossessione","abbraccio","distanza","ritorno","addio","promessa","tradimento","perdono","cuore","sangue","febbre","crush","ghosting","red flag","green flag","vibe","mood","situationship","talking stage","love bombing","gaslighting","friendzone","ex","bae","bestie"]}
 ];
+
 
 /* ================= BEATS ================= */
 /* Fabien PH fixed library. BPM measured from each file so the word grid
@@ -651,14 +818,20 @@ var state = {
   words: [], marks: [], theme: null, family: null, custom: null,
   playing: false, paused: false, finished: false, countIn: null, recording: false,
   step: 0, totalSteps: 0, wordIndex: -1, streak: 0, bestStreak: 0,
-  dailySeed: null
+  dailySeed: null, lastMinute: [], lastFamilies: []
 };
 var $ = function(id){ return document.getElementById(id); };
 var stage=$("stage"), grid=$("grid");
 
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
-function shuffle(arr,rng){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor((rng||Math.random)()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
-function pick(arr,rng){return arr[Math.floor((rng||Math.random)()*arr.length)];}
+function secureRandom(){
+  if(window.crypto && crypto.getRandomValues){
+    var a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]/4294967296;
+  }
+  return Math.random();
+}
+function shuffle(arr,rng){var rand=rng||secureRandom;var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rand()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function pick(arr,rng){var rand=rng||secureRandom;return arr[Math.floor(rand()*arr.length)];}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
 
 function effectivePace(){ return state.mode==="drop" ? state.dropEvery*16 : state.pace; }
@@ -688,42 +861,103 @@ function wordVisible(idx){
   return state.playing && state.mode!=="drop" && idx===state.wordIndex+1;
 }
 
+function minutePoolFor(cat){
+  var p=MINUTE_POOLS[cat];
+  if(state.diff==="facile") return p.base.filter(function(w){return w.length<=12;});
+  if(state.diff==="difficile") return p.hard.concat(p.hard,p.base); /* hard words twice as likely */
+  return p.base.concat(p.base,p.hard); /* medio: hard words one time in three */
+}
+function drawMinuteWords(rand,seeded){
+  /* 3 words generated at random, each from a different world
+     (città, emozioni, oggetti, inglesismi…): the clash is the game.
+     Inglesismi get a slot a bit more than half the time. */
+  var cats=shuffle(Object.keys(MINUTE_POOLS),rand);
+  if(rand()<0.55 && cats.indexOf("inglesismi")>2){
+    cats.splice(cats.indexOf("inglesismi"),1);
+    cats.splice(Math.floor(rand()*3),0,"inglesismi");
+  }
+  var avoid=seeded?[]:(state.lastMinute||[]);
+  var out=[];
+  cats.slice(0,3).forEach(function(cat){
+    var pool=minutePoolFor(cat);
+    var cand=pool.filter(function(w){return out.indexOf(w)<0 && avoid.indexOf(w)<0;});
+    if(cand.length<4) cand=pool.filter(function(w){return out.indexOf(w)<0;});
+    out.push(pick(cand,rand));
+  });
+  return shuffle(out,rand);
+}
+
 function generateWords(rng){
+  var rand=rng||secureRandom;
   var n = totalWords(), out = [], i;
   state.theme = null; state.family = null;
   if(state.mode==="minute"){
-    /* 3 random words, unrelated on purpose: the game is fitting them in */
-    var mpool = shuffle(state.custom && state.custom.length>=3 ? state.custom : BANKS[state.diff], rng);
-    out = mpool.slice(0,3);
+    out = (state.custom && state.custom.length>=3)
+      ? shuffle(state.custom,rand).slice(0,3)
+      : drawMinuteWords(rand,!!rng);
+    state.lastMinute = out.slice();
   } else if(state.custom && state.custom.length){
-    var pool = shuffle(state.custom, rng);
+    var pool = shuffle(state.custom, rand);
     for(i=0;i<n;i++) out.push(pool[i%pool.length]);
   } else if(rhymeMode()){
-    /* one rhyme for the whole quartina, then the next quartina changes rhyme */
-    var easyFams = ["-ore","-ita","-are","-ino","-ano","-etto","-otto / -utto","-egno"];
-    var famNames = state.diff==="facile" ? easyFams : Object.keys(FAMILIES);
-    var fams = shuffle(famNames, rng);
+    /* one rhyme for the whole quartina, then the next quartina changes
+       rhyme. About a third of the quartine rhyme on inglesismi in uso
+       in Italia (flow, beat, cash, ghosting…), drawn from their own
+       deck so families do not repeat inside a run. */
+    var easyIT = ["-ore","-ita","-are","-ino","-ano","-etto","-otto / -utto","-egno","-ale","-ista","-asta","-amma","-ia","-aio","-atto","-ondo","-anto","-esta","-osta","-u","-à"];
+    var easyEN = ["-ow","-ash","-ek","-ing","-op","-it","-ei","-ok","-ill","-ud","-art","-ong","-ip","-et","-ast","-ark","-u"];
+    var itNames = state.diff==="facile" ? easyIT
+      : Object.keys(FAMILIES).filter(function(f){return EN_FAMILIES.indexOf(f)<0;});
+    var enNames = state.diff==="facile" ? easyEN : EN_FAMILIES.slice();
+    var deckIT = shuffle(itNames,rand), deckEN = shuffle(enNames,rand);
+    if(!rng && state.lastFamilies && state.lastFamilies.length){
+      /* do not reopen with the rhymes of the previous run */
+      var prev=state.lastFamilies;
+      var freshIT=deckIT.filter(function(f){return prev.indexOf(f)<0;});
+      var freshEN=deckEN.filter(function(f){return prev.indexOf(f)<0;});
+      if(freshIT.length>=4) deckIT=freshIT;
+      if(freshEN.length>=3) deckEN=freshEN;
+    }
     var perFamily = quartinaSize();
-    var used = {}, fi = 0;
+    var used = {}, lastFam = null, famsUsed = [];
+    function nextFam(deck,names){
+      if(!deck.length){
+        var refill=shuffle(names.filter(function(f){return f!==lastFam;}),rand);
+        for(var k=0;k<refill.length;k++) deck.push(refill[k]);
+      }
+      return deck.pop();
+    }
     while(out.length < n){
-      var fam = fams[fi % fams.length]; fi++;
-      var ws = shuffle(FAMILIES[fam], rng);
-      if(state.diff==="facile") ws.sort(function(a,b){return a.length-b.length;});
-      if(state.diff==="difficile") ws.sort(function(a,b){return b.length-a.length;});
+      var wantEN = rand()<0.35;
+      var fam = wantEN ? nextFam(deckEN,enNames) : nextFam(deckIT,itNames);
+      if(fam===lastFam) fam = wantEN ? nextFam(deckIT,itNames) : nextFam(deckEN,enNames);
+      lastFam = fam; famsUsed.push(fam);
+      var ws = shuffle(FAMILIES[fam], rand);
+      if(state.diff!=="medio" && ws.length>perFamily){
+        /* bias, not determinism: facile leans short, difficile leans long */
+        var sorted = ws.slice().sort(function(a,b){return a.length-b.length;});
+        var half = Math.max(perFamily, Math.ceil(sorted.length*0.6));
+        ws = shuffle(state.diff==="facile" ? sorted.slice(0,half)
+                                           : sorted.slice(sorted.length-half), rand);
+      }
       var fresh = ws.filter(function(w){return !used[w];});
-      var take = (fresh.length>=perFamily ? fresh : ws).slice(0,perFamily);
+      var take = fresh.slice(0,perFamily);
+      if(take.length<Math.min(perFamily,n-out.length)){
+        ws.forEach(function(w){ if(take.length<perFamily && take.indexOf(w)<0) take.push(w); });
+      }
       take.forEach(function(w){ used[w]=1; if(out.length<n) out.push({w:w, fam:fam}); });
     }
     state.words = out.map(function(o){return o.w;});
     state.families = out.map(function(o){return o.fam;});
+    state.lastFamilies = famsUsed;
     state.marks = state.words.map(function(){return null;});
     renderWords(); updateCaption(); return;
   } else if(state.mode==="theme"){
-    state.theme = pick(THEMES, rng);
-    var tp = shuffle(state.theme.words, rng);
+    state.theme = pick(THEMES, rand);
+    var tp = shuffle(state.theme.words, rand);
     for(i=0;i<n;i++) out.push(tp[i%tp.length]);
   } else {
-    var bank = shuffle(BANKS[state.diff], rng);
+    var bank = shuffle(BANKS[state.diff], rand);
     for(i=0;i<n;i++) out.push(bank[i%bank.length]);
   }
   state.words = out; state.families = null;
@@ -758,7 +992,7 @@ function renderWords(){
     });
   }
   $("themeLine").innerHTML = state.theme ? "Tema: <b>"+state.theme.name+"</b>" :
-    (state.mode==="minute" ? "Tre parole casuali, <b>un minuto</b> per inserirle tutte." :
+    (state.mode==="minute" ? "Tre parole random, <b>un minuto</b> per inserirle tutte." :
     (state.mode==="drop" ? "Freestyle libero: una parola a sorpresa ogni <b>"+state.dropEvery+" barre</b>, mettila nella strofa appena cade." :
     (state.custom ? "Le tue parole." : "")));
   paintWords();
@@ -1775,7 +2009,7 @@ function updateCaption(){
   var beatLabel=state.isUpload?"un mio beat":"«"+state.beat.name+"» "+state.bpm+" BPM";
   $("captionBox").textContent=
     "KINTSUGI BARS — "+(state.mode==="minute"
-      ? "3 parole casuali, 1 minuto per inserirle tutte"
+      ? "3 parole random, 1 minuto per inserirle tutte"
       : state.mode==="drop"
       ? "una parola a sorpresa ogni "+state.dropEvery+" barre"
       : rhymeMode() && !state.custom
