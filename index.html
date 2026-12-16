@@ -6,6 +6,14 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Kintsugi Bars — Fabien PH · Kintsugi Records</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kintsugi Bars">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -213,7 +221,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .summary .score{font-family:"Barlow Condensed",sans-serif;font-size:76px;font-weight:800;color:var(--amber);line-height:1}
 .summary p{margin:0;color:var(--muted);font-size:16px;max-width:340px}
 .summary .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
-.watermark{position:absolute;left:16px;bottom:12px;font-size:11px;letter-spacing:.3em;color:rgba(255,255,255,.45);font-weight:700;text-transform:uppercase;z-index:4}
+.watermark{position:absolute;left:16px;bottom:12px;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.45);font-weight:700;text-transform:uppercase;z-index:4}
 .streak{position:absolute;right:16px;top:52px;font-weight:700;color:var(--amber2);font-size:14px;z-index:4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
 /* recording: camera fills the stage, words stay central with side margins */
 .stage.recording #cam{inset:0;right:auto;bottom:auto;width:100%;height:100%;border:0;border-radius:0;z-index:0;opacity:.94}
@@ -326,13 +334,6 @@ body.video #exitVideo{display:inline-flex}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Kintsugi Bars">
-<meta name="theme-color" content="#120a24">
 </head>
 <body>
 <div class="wrap">
@@ -388,7 +389,7 @@ body.video #exitVideo{display:inline-flex}
             <button class="tbtn" id="newWordsBtn2">Nuove parole</button>
           </div>
         </div>
-        <div class="watermark">Fabien PH · Kintsugi Bars</div>
+        <div class="watermark">Kintsugi-Bars by Kintsugi Records</div>
       </section>
 
       <div class="transport">
@@ -406,7 +407,7 @@ body.video #exitVideo{display:inline-flex}
       <div class="recordrow">
         <button class="recordbtn" id="recordBtn" aria-pressed="false"><i aria-hidden="true"></i><span id="recordLabel">Registra video per i social</span></button>
       </div>
-      <p class="hint">Verticale 9:16 con camera, voce e beat già mixati. Le parole restano centrali, con spazio ai lati per l'interfaccia di TikTok/Reels. Il beat si sente anche col telefono in silenzioso: basta il volume media alzato.</p>
+      <p class="hint">Verticale 9:16 con camera, voce e beat già mixati. Le parole restano centrali, con spazio ai lati per l'interfaccia di TikTok/Reels. Nel video restano impressi il tag <b>Kintsugi-Bars by Kintsugi Records</b> e la pubblicità: «Se ti piacciono i beat e ne vuoi uno su misura, scrivimi su Instagram @fabienph». Il beat si sente anche col telefono in silenzioso: basta il volume media alzato.</p>
       <div class="recresult" id="recResult">
         <video id="recPreview" controls playsinline></video>
         <div class="row">
@@ -1463,6 +1464,33 @@ function drawCracks(c){
   });
   c.restore();
 }
+/* Tag + beat advert, burned into every frame of the downloaded video.
+   Sits above the social caption zone, below the words. */
+function drawVideoFooter(c){
+  var x=84, y=1510, w=RW-168, h=200;
+  c.save();
+  c.fillStyle="rgba(12,8,24,.88)"; rr(c,x,y,w,h,34); c.fill();
+  c.lineWidth=3; c.strokeStyle="rgba(255,181,46,.9)"; rr(c,x,y,w,h,34); c.stroke();
+  c.textAlign="center"; c.textBaseline="alphabetic";
+  try{ c.letterSpacing="2px"; }catch(e){}
+  fitFont(c,"KINTSUGI-BARS BY KINTSUGI RECORDS",w-64,50,"800");
+  c.fillStyle="#ffd166";
+  c.fillText("KINTSUGI-BARS BY KINTSUGI RECORDS",RW/2,y+64);
+  try{ c.letterSpacing="0px"; }catch(e){}
+  var ad=["Se ti piacciono i beat e ne vuoi uno su misura,",
+          "scrivimi su Instagram @fabienph"];
+  var size=37;
+  c.font="600 "+size+"px 'Barlow',sans-serif";
+  while(c.measureText(ad[0]).width>w-56 && size>30){
+    size-=2; c.font="600 "+size+"px 'Barlow',sans-serif";
+  }
+  c.fillStyle="#f5f1ff";
+  c.fillText(ad[0],RW/2,y+124);
+  c.font="700 "+(size+1)+"px 'Barlow',sans-serif";
+  c.fillStyle="#c4a6ff";
+  c.fillText(ad[1],RW/2,y+172);
+  c.restore();
+}
 function drawFrame(){
   var c=recCtx; if(!c) return;
   var video=$("cam");
@@ -1548,9 +1576,9 @@ function drawFrame(){
       c.fillText(w.toUpperCase(),RMX+150,y+h/2+4);
       c.textBaseline="alphabetic";
     });
-    c.textAlign="center"; c.font="600 44px 'Barlow',sans-serif"; c.fillStyle="#d9d0f5";
+    c.textAlign="center"; c.font="600 40px 'Barlow',sans-serif"; c.fillStyle="#d9d0f5";
     wrapLines(c,$("minuteNote").textContent,W).slice(0,2).forEach(function(line,i){
-      c.fillText(line,RW/2,1465+i*56);
+      c.fillText(line,RW/2,1428+i*50);
     });
   } else if(state.mode==="grid"||state.mode==="theme"){
     var page=state.wordIndex>=0?Math.floor(state.wordIndex/16):0;
@@ -1603,13 +1631,8 @@ function drawFrame(){
   }
   if(state.streak>=3 && state.mode!=="minute"){
     c.textAlign="center"; c.font="700 44px 'Barlow',sans-serif"; c.fillStyle="#ffd166";
-    c.fillText(state.streak+" di fila",RW/2,1470);
+    c.fillText(state.streak+" di fila",RW/2,1428);
   }
-  /* watermark above the social caption zone */
-  c.textAlign="center"; c.font="700 36px 'Barlow',sans-serif"; c.fillStyle="rgba(255,255,255,.72)";
-  try{ c.letterSpacing="7px"; }catch(e){}
-  c.fillText("FABIEN PH · KINTSUGI RECORDS",RW/2,1575);
-  try{ c.letterSpacing="0px"; }catch(e){}
   if(state.countIn){
     c.fillStyle="rgba(10,6,20,.5)"; c.fillRect(0,0,RW,RH);
     c.textAlign="center"; c.textBaseline="middle";
@@ -1628,9 +1651,8 @@ function drawFrame(){
     wrapLines(c,$("summaryText").textContent,W).slice(0,4).forEach(function(line,i){
       c.fillText(line,RW/2,1140+i*60);
     });
-    c.font="700 40px 'Barlow',sans-serif"; c.fillStyle="rgba(255,255,255,.72)";
-    c.fillText("FABIEN PH · KINTSUGI RECORDS",RW/2,1575);
   }
+  drawVideoFooter(c);
 }
 function recLoop(){
   if(!state.recording) return;
@@ -1764,6 +1786,7 @@ function updateCaption(){
         "Tu ce la fai in un minuto?\n"
       : state.bars+" barre, "+state.words.length+" parole da prendere a tempo su "+beatLabel+".\n"+
         "Tu quante ne prendi senza saltarne una?\n")+
+    "Se ti piacciono i beat e ne vuoi uno su misura, scrivimi su Instagram @fabienph\n"+
     "#KintsugiBars #KintsugiRecords #freestyle #rapitaliano #fabienph";
 }
 $("copyCaption").addEventListener("click",function(){
