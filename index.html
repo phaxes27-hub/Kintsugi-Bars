@@ -4,14 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0c0913">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Kintsugi Bars">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="icon" href="data:,">
 <title>Kintsugi Bars — Fabien PH · Kintsugi Records</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,9 +84,21 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .banner.album .cta{color:var(--violet2)}
 @media(max-width:420px){.banner .cta{display:none}.banner .title{font-size:26px}}
 
-/* ---------- layout ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:20px;align-items:start}
-@media(max-width:880px){.layout{grid-template-columns:1fr}}
+/* ---------- layout ----------
+   Desktop: stage left (sticky), setup + extras right.
+   Phone: setup first (compact, collapsible), stage right under it,
+   extras after — choose beat/mode without scrolling past the video. */
+.layout{
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);
+  grid-template-areas:"stage setup" "stage extras";
+  gap:20px;align-items:start;margin-bottom:20px;
+}
+.stagecol{grid-area:stage}
+.setup{grid-area:setup;min-width:0}
+.extras{grid-area:extras;min-width:0}
+@media(max-width:880px){
+  .layout{grid-template-columns:1fr;grid-template-areas:"setup" "stage" "extras";gap:12px}
+}
 
 /* ---------- stage ---------- */
 .stagecol{position:sticky;top:14px;min-width:0}
@@ -130,9 +135,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   color:#e9e2ff;transition:background .12s,color .12s,transform .12s,opacity .2s;
   white-space:nowrap;min-width:0;overflow:hidden;font-size:4.2cqw;
 }
-.cell.l8{font-size:clamp(15px,3.6vw,24px);font-size:3.6cqw}
-.cell.l10{font-size:clamp(13px,3vw,20px);font-size:3cqw}
-.cell.l12{font-size:clamp(11.5px,2.6vw,17px);font-size:2.55cqw}
+.cell.l8{font-size:clamp(15px,3.4vw,24px);font-size:3.4cqw}
+.cell.l10{font-size:clamp(13px,2.85vw,20px);font-size:2.85cqw}
+.cell.l12{font-size:clamp(11.5px,2.4vw,17px);font-size:2.4cqw}
+.cell.quartina{border-color:rgba(157,107,255,.75);background:rgba(124,58,237,.16)}
 .cell.done{opacity:.38}
 .cell.done.hit{opacity:.75;color:var(--green);border-color:rgba(61,220,151,.5)}
 .cell.done.miss{opacity:.5;color:var(--red);border-color:rgba(255,93,115,.45);text-decoration:line-through}
@@ -155,6 +161,39 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .bigword .history b{color:var(--violet2);text-transform:uppercase;font-family:"Barlow Condensed",sans-serif;letter-spacing:.05em}
 .stage.mode-big .grid{display:none}
 .stage.mode-big .bigword{display:flex}
+
+/* 1 minuto · 3 parole */
+.minutemode{display:none;flex:1;flex-direction:column;align-items:stretch;justify-content:center;gap:14px;padding:8px 2px 30px}
+.stage.mode-minute .grid,.stage.mode-minute .bigword{display:none}
+.stage.mode-minute .minutemode{display:flex}
+.minutetimer{
+  text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;line-height:.95;
+  font-size:clamp(64px,16vw,118px);color:var(--amber);font-variant-numeric:tabular-nums;
+}
+.minutetimer.urgent{color:var(--red)}
+.minutewords{display:flex;flex-direction:column;gap:11px}
+.minuteword{
+  display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+  background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.14);
+  border-radius:16px;padding:16px 18px;
+  font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(34px,8.5vw,54px);line-height:1;letter-spacing:.02em;color:var(--text);
+  transition:background .15s,border-color .15s,opacity .15s;
+}
+.minuteword .tick{
+  flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  border:2px solid var(--violet);color:transparent;font-size:21px;font-family:"Barlow",sans-serif;
+}
+.minuteword.next{border-color:var(--amber);background:rgba(255,181,46,.10)}
+.minuteword.taken{border-color:rgba(61,220,151,.7);background:rgba(61,220,151,.12);color:var(--green)}
+.minuteword.taken .tick{background:var(--green);border-color:var(--green);color:#06251a}
+.minuteword.missed{border-color:rgba(255,93,115,.6);color:var(--red);text-decoration:line-through;opacity:.75}
+.minutenote{text-align:center;color:var(--muted);font-weight:600;font-size:15px;margin:0}
+.stage.recording .minuteword{background:rgba(12,8,24,.68);backdrop-filter:blur(2px)}
+.stage.recording .minuteword.next{background:rgba(255,181,46,.20)}
+.stage.recording .minuteword.taken{background:rgba(61,220,151,.20)}
+.stage.recording .minutetimer,.stage.recording .minutenote{text-shadow:0 4px 24px rgba(0,0,0,.8)}
+.stage.recording .minutemode{margin:0 4%}
 
 /* camera + overlays */
 #cam{position:absolute;right:14px;bottom:74px;width:118px;aspect-ratio:3/4;object-fit:cover;border-radius:16px;border:2px solid var(--violet);transform:scaleX(-1);display:none;background:#000;z-index:5}
@@ -225,6 +264,22 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 /* ---------- controls ---------- */
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
 .panel h3{margin:0 0 4px;font-family:"Barlow Condensed",sans-serif;font-size:21px;letter-spacing:.05em;text-transform:uppercase}
+/* collapsible setup panels: header always shows the current choice */
+.panelhead{
+  display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;
+  padding:2px 0;text-align:left;min-height:40px;
+}
+.panelhead h3{margin:0}
+.panelsummary{margin-left:auto;color:var(--amber2);font-weight:700;font-size:14px;text-align:right}
+.panelhead .chev{flex:none;color:var(--muted);font-size:15px;transition:transform .2s}
+.panel.collapsed .panelbody{display:none}
+.panel.collapsed .chev{transform:rotate(-90deg)}
+.panel.collapsed{padding-bottom:12px}
+.readybtn{
+  display:none;width:100%;border:0;border-radius:16px;padding:15px;margin-bottom:2px;
+  background:linear-gradient(100deg,var(--violet),#7c3aed);color:#fff;font-weight:800;font-size:16px;
+}
+@media(max-width:880px){.readybtn{display:block}}
 .panel .sub{margin:0 0 12px;color:var(--muted);font-size:13.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:9px 15px;font-weight:600;font-size:14.5px}
@@ -256,7 +311,7 @@ textarea{
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* video mode */
-body.video .top,body.video .daily,body.video .listen,body.video .controls,body.video .markrow,body.video .hint,body.video .recresult{display:none}
+body.video .top,body.video .daily,body.video .listen,body.video .setup,body.video .extras,body.video .markrow,body.video .hint,body.video .recresult{display:none}
 body.video .wrap{max-width:640px;padding:10px 10px 24px}
 body.video .layout{grid-template-columns:1fr}
 body.video .stage{min-height:calc(100dvh - 130px)}
@@ -271,6 +326,13 @@ body.video #exitVideo{display:inline-flex}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Kintsugi Bars">
+<meta name="theme-color" content="#120a24">
 </head>
 <body>
 <div class="wrap">
@@ -287,39 +349,6 @@ body.video #exitVideo{display:inline-flex}
       Modalità video
     </button>
   </div>
-
-  <section class="daily" aria-label="Sfida del giorno">
-    <div class="moon" aria-hidden="true">☾</div>
-    <div>
-      <h2 id="dailyTitle">Sfida di oggi</h2>
-      <p id="dailyDesc"></p>
-    </div>
-    <button class="go" id="dailyBtn">Giocala</button>
-  </section>
-
-  <section class="listen" aria-label="Ascolta Fabien PH">
-    <h2>Ascolta le ultime tracce di <b>Fabien PH</b></h2>
-    <div class="banners">
-      <a class="banner" href="https://open.spotify.com/track/6bq97jcrt3gXrjvA0NZ5tf" target="_blank" rel="noopener noreferrer" aria-label="Ascolta Free Us su Spotify">
-        <span class="playdisc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="meta">
-          <span class="kicker">Ultima traccia</span>
-          <span class="title">Free Us</span>
-          <span class="sub">Fabien Ph · KODIAK · Karl-Hetto</span>
-        </span>
-        <span class="cta">Spotify ↗</span>
-      </a>
-      <a class="banner album" href="https://open.spotify.com/album/1HMcEgQOWGahgnV2Mx9NuB" target="_blank" rel="noopener noreferrer" aria-label="Ascolta l'album Una strada sola su Spotify">
-        <span class="playdisc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="meta">
-          <span class="kicker">Il disco</span>
-          <span class="title">Una strada sola</span>
-          <span class="sub">L'album di Fabien PH</span>
-        </span>
-        <span class="cta">Spotify ↗</span>
-      </a>
-    </div>
-  </section>
 
   <div class="layout">
     <div class="stagecol">
@@ -340,6 +369,11 @@ body.video #exitVideo{display:inline-flex}
           <div class="now" id="bigNow">?</div>
           <div class="upnext" id="bigNext"></div>
           <div class="history" id="historyLine"></div>
+        </div>
+        <div class="minutemode" id="minutemode">
+          <div class="minutetimer" id="minuteTimer">1:00</div>
+          <div class="minutewords" id="minuteWords"></div>
+          <p class="minutenote" id="minuteNote">3 parole, 1 minuto: inseriscile tutte nel freestyle, poi toccale per segnarle.</p>
         </div>
         <div class="recbadge" id="recBadge" aria-hidden="true"><i></i>REC</div>
 
@@ -380,12 +414,17 @@ body.video #exitVideo{display:inline-flex}
           <p id="recInfo">Pronto da caricare su TikTok, Reels o Shorts.</p>
         </div>
       </div>
-      <p class="hint">Ogni parola deve cadere sulla barra evidenziata. Segna presa/saltata, o usa <b>Spazio</b> = presa, <b>X</b> = saltata.</p>
+      <p class="hint">Ogni parola deve cadere sulla barra evidenziata. Segna presa/saltata, o usa <b>Spazio</b> = presa, <b>X</b> = saltata. In <b>1 minuto</b> tocca le 3 parole appena le inserisci.</p>
     </div>
 
-    <div class="controls">
-      <section class="panel">
-        <h3>Beat</h3>
+    <div class="setup">
+      <section class="panel" id="beatPanel">
+        <button class="panelhead" id="beatPanelHead" aria-expanded="true" aria-controls="beatPanelBody">
+          <h3>Beat</h3>
+          <span class="panelsummary" id="beatSummary"></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="panelbody" id="beatPanelBody">
         <p class="sub">La libreria di Fabien PH: diciassette beat fissi in app, già a tempo. Oppure carica un tuo beat.</p>
         <div class="chips" id="beatChips"></div>
         <div class="sliderrow">
@@ -406,23 +445,32 @@ body.video #exitVideo{display:inline-flex}
           <input type="file" id="beatFile" accept="audio/*" hidden>
           <div class="filename" id="beatFileName">Il file resta sul tuo telefono, non viene caricato da nessuna parte. Imposta i BPM del beat con lo slider.</div>
         </div>
+        </div>
       </section>
 
-      <section class="panel">
-        <h3>Modalità</h3>
-        <p class="sub">Griglia per i video, catena per le rime vere, Drop per la parola a sorpresa nel freestyle libero.</p>
+      <section class="panel" id="modePanel">
+        <button class="panelhead" id="modePanelHead" aria-expanded="true" aria-controls="modePanelBody">
+          <h3>Modalità</h3>
+          <span class="panelsummary" id="modeSummary"></span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="panelbody" id="modePanelBody">
+        <p class="sub">Griglia: ogni quartina ha la stessa rima, la successiva cambia. Drop: parola a sorpresa nel freestyle libero. 1 minuto: 3 parole da inserire entro 60 secondi.</p>
         <div class="chips" id="modeChips">
           <button class="chip on" data-mode="grid">Griglia 4×4</button>
           <button class="chip" data-mode="big">Una parola</button>
           <button class="chip" data-mode="chain">Catena di rime</button>
           <button class="chip" data-mode="theme">Tema</button>
           <button class="chip" data-mode="drop">Drop sorpresa</button>
+          <button class="chip" data-mode="minute">1 minuto · 3 parole</button>
         </div>
+        <div id="revealSection">
         <h3 style="margin-top:18px">Parole</h3>
         <p class="sub" style="margin-bottom:8px">Di default non si vedono tutte subito: si scoprono una alla volta, con solo la prossima in anteprima.</p>
         <div class="chips" id="revealChips">
           <button class="chip on" data-reveal="progressive">Una alla volta</button>
           <button class="chip" data-reveal="all">Tutte visibili</button>
+        </div>
         </div>
         <div id="dropSettings" hidden>
           <h3 style="margin-top:18px">Parola a sorpresa ogni</h3>
@@ -439,6 +487,9 @@ body.video #exitVideo{display:inline-flex}
             <button class="chip" data-count="16">16 drop</button>
           </div>
           <p class="sub" id="dropInfo" style="margin:10px 0 0"></p>
+        </div>
+        <div id="minuteSettings" hidden>
+          <p class="sub" style="margin:12px 0 0">Tre parole casuali, tutte visibili da subito, e <b>60 secondi</b> di beat per inserirle nel freestyle, nell'ordine che vuoi. Quando ne prendi una, toccala per segnartela.</p>
         </div>
         <h3 style="margin-top:18px">Difficoltà</h3>
         <div class="chips" id="diffChips" style="margin-top:8px">
@@ -463,8 +514,12 @@ body.video #exitVideo{display:inline-flex}
             <button class="chip" data-pace="8">Ogni 2 beat</button>
           </div>
         </div>
+        </div>
       </section>
+      <button class="readybtn" id="readyBtn">Pronto — vai al palco ↓</button>
+    </div>
 
+    <div class="extras">
       <section class="panel">
         <h3>Parole tue</h3>
         <p class="sub">Incolla le tue parole (una per riga o separate da virgola): la griglia userà solo quelle.</p>
@@ -478,7 +533,7 @@ body.video #exitVideo{display:inline-flex}
       <section class="panel">
         <h3>Per il contenuto del giorno</h3>
         <ol class="steps">
-          <li><b>Sfida di oggi</b> in alto: stessa combinazione per tutto il giorno, perfetta come serie. Oppure <b>Drop sorpresa</b>: freestyle libero e una parola casuale ogni 8/16/32/64 barre.</li>
+          <li><b>Sfida di oggi</b> sotto il palco: stessa combinazione per tutto il giorno, perfetta come serie. Oppure <b>Drop sorpresa</b> (parola casuale ogni 8/16/32/64 barre) o <b>1 minuto · 3 parole</b>: tre parole da inserire entro 60 secondi.</li>
           <li>Premi <b>Registra video per i social</b>: parte il conteggio e registra camera, voce e beat in verticale 9:16. Cuffie consigliate, così il beat non rientra nel microfono.</li>
           <li>A fine take scarica il video e caricalo su TikTok/Reels. Chiudi con una domanda: <i>«Tu quante ne prendi senza saltarne una?»</i></li>
         </ol>
@@ -488,6 +543,39 @@ body.video #exitVideo{display:inline-flex}
       </section>
     </div>
   </div>
+
+  <section class="daily" aria-label="Sfida del giorno">
+    <div class="moon" aria-hidden="true">☾</div>
+    <div>
+      <h2 id="dailyTitle">Sfida di oggi</h2>
+      <p id="dailyDesc"></p>
+    </div>
+    <button class="go" id="dailyBtn">Giocala</button>
+  </section>
+
+  <section class="listen" aria-label="Ascolta Fabien PH">
+    <h2>Ascolta le ultime tracce di <b>Fabien PH</b></h2>
+    <div class="banners">
+      <a class="banner" href="https://open.spotify.com/track/6bq97jcrt3gXrjvA0NZ5tf" target="_blank" rel="noopener noreferrer" aria-label="Ascolta Free Us su Spotify">
+        <span class="playdisc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="meta">
+          <span class="kicker">Ultima traccia</span>
+          <span class="title">Free Us</span>
+          <span class="sub">Fabien Ph · KODIAK · Karl-Hetto</span>
+        </span>
+        <span class="cta">Spotify ↗</span>
+      </a>
+      <a class="banner album" href="https://open.spotify.com/album/1HMcEgQOWGahgnV2Mx9NuB" target="_blank" rel="noopener noreferrer" aria-label="Ascolta l'album Una strada sola su Spotify">
+        <span class="playdisc" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="meta">
+          <span class="kicker">Il disco</span>
+          <span class="title">Una strada sola</span>
+          <span class="sub">L'album di Fabien PH</span>
+        </span>
+        <span class="cta">Spotify ↗</span>
+      </a>
+    </div>
+  </section>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -502,22 +590,22 @@ var BANKS = {
 BANKS.difficile = BANKS.difficile.map(function(w){return w.replace(/[^\x00-\x7FÀ-ÿ]/g,"o");});
 
 var FAMILIES = {
-  "-ore": ["cuore","dolore","amore","errore","valore","onore","rumore","sudore","terrone","sapore","colore","fiore","autore","motore","dottore","pastore","signore","favore","rigore","stupore"],
-  "-ita": ["vita","ferita","salita","discesa","partita","finita","infinita","smarrita","pentita","tradita","svanita","guarita","riuscita","fallita","proibita","scolpita","cucita","vestita","inseguita","fuggita"],
+  "-ore": ["cuore","dolore","amore","errore","valore","onore","rumore","sudore","splendore","sapore","colore","fiore","autore","motore","dottore","pastore","signore","favore","rigore","stupore"],
+  "-ita": ["vita","ferita","salita","gradita","partita","finita","infinita","smarrita","pentita","tradita","svanita","guarita","riuscita","fallita","proibita","scolpita","cucita","vestita","inseguita","fuggita"],
   "-ento": ["momento","vento","sentimento","tormento","lamento","argento","cemento","spavento","talento","frammento","documento","monumento","pavimento","appartamento","giuramento","tradimento","pentimento","smarrimento","divertimento","appuntamento"],
-  "-are": ["mare","amare","cantare","ballare","sognare","volare","cadere","restare","guardare","ascoltare","respirare","lottare","brillare","bruciare","gelare","affogare","risalire","scappare","tornare","gridare"],
-  "-ino": ["bambino","cammino","destino","vicino","lontano","mattino","casino","vino","pino","giardino","assassino","clandestino","divino","marino","contadino","cittadino","pellegrino","viandante","confino","bottino"],
+  "-are": ["mare","amare","cantare","ballare","sognare","volare","sperare","restare","guardare","ascoltare","respirare","lottare","brillare","bruciare","gelare","affogare","arrivare","scappare","tornare","gridare"],
+  "-ino": ["bambino","cammino","destino","vicino","burattino","mattino","casino","vino","pino","giardino","assassino","clandestino","divino","marino","contadino","cittadino","pellegrino","mattutino","confino","bottino"],
   "-ano": ["mano","lontano","piano","strano","umano","sovrano","vulcano","oceano","capitano","quotidiano","metropolitano","soprano","africano","americano","siciliano","villano","profano","arcano","sano","invano"],
-  "-etto": ["tetto","petto","letto","difetto","rispetto","sospetto","progetto","concetto","affetto","effetto","biglietto","cassetto","giacchetto","berretto","sonetto","duetto","quartetto","muretto","sentiero","boschetto"],
+  "-etto": ["tetto","petto","letto","difetto","rispetto","sospetto","progetto","concetto","affetto","effetto","biglietto","cassetto","giacchetto","berretto","sonetto","duetto","quartetto","muretto","vialetto","boschetto"],
   "-ura": ["paura","natura","creatura","armatura","frattura","sutura","cultura","struttura","avventura","sventura","scrittura","pittura","scultura","censura","dittatura","temperatura","fessura","radura","pianura","altura"],
-  "-anza": ["speranza","distanza","costanza","ignoranza","arroganza","eleganza","abbondanza","mancanza","somiglianza","alleanza","resistenza","esistenza","coscienza","presenza","assenza","pazienza","violenza","differenza","sostanza","costanza"],
-  "-ione": ["passione","illusione","ossessione","confessione","rivoluzione","evoluzione","distorsione","frequenza","emozione","devozione","tentazione","maledizione","benedizione","resurrezione","dissociazione","simulazione","proiezione","riflessione","percezione","intuizione"],
-  "-aggio": ["viaggio","coraggio","messaggio","personaggio","paesaggio","linguaggio","oltraggio","salvataggio","naufragio","ancoraggio","montaggio","missaggio","tatuaggio","passaggio","vantaggio","svantaggio","ingranaggio","miraggio","presagio","omaggio"],
-  "-ella": ["stella","bella","sorella","cappella","sentinella","cittadella","fiammella","candela","favilla","novella","ribella","modella","cartella","bottiglia","conchiglia","scintilla","farfalla","ragnatela","perla","maschera"],
-  "-otto": ["notte","rotto","sotto","botto","otto","cotto","dotto","prodotto","condotto","ridotto","corrotto","interrotto","distrutto","costrutto","soprattutto","dappertutto","asciutto","frutto","lutto","brutto"],
-  "-egno": ["sogno","segno","regno","impegno","disegno","sdegno","contegno","ingegno","legno","sostegno","insegna","rassegna","consegna","assegna","disegna","impegna","sostiene","mantiene","appartiene","conviene"],
-  "-ume": ["fiume","lume","volume","costume","profumo","fumo","acume","bitume","piuma","schiuma","bruma","spuma","consuma","presume","assume","riassume","illumina","domina","nomina","semina"],
-  "-enza": ["presenza","assenza","coscienza","pazienza","violenza","resistenza","esistenza","differenza","indifferenza","compassione","esperienza","conoscenza","potenza","impotenza","decadenza","rinascenza","effervescenza","trasparenza","apparenza","sostanza"]
+  "-anza": ["speranza","distanza","costanza","ignoranza","arroganza","eleganza","abbondanza","mancanza","somiglianza","alleanza","lontananza","usanza","danza","stanza","creanza","temperanza","rimembranza","vacanza","fratellanza","padronanza"],
+  "-ione": ["passione","illusione","ossessione","confessione","rivoluzione","evoluzione","distorsione","attrazione","emozione","devozione","tentazione","maledizione","benedizione","resurrezione","dissociazione","simulazione","proiezione","riflessione","percezione","intuizione"],
+  "-aggio": ["viaggio","coraggio","messaggio","personaggio","paesaggio","linguaggio","oltraggio","salvataggio","pedaggio","ancoraggio","montaggio","missaggio","tatuaggio","passaggio","vantaggio","svantaggio","ingranaggio","miraggio","villaggio","omaggio"],
+  "-ella": ["stella","bella","sorella","cappella","sentinella","cittadella","fiammella","novella","ribella","modella","cartella","padella","scodella","rotella","manovella","finestrella","passerella","mortadella","tarantella","cancella"],
+  "-otto / -utto": ["cappotto","rotto","sotto","botto","otto","cotto","dotto","prodotto","condotto","ridotto","corrotto","interrotto","distrutto","costrutto","soprattutto","dappertutto","asciutto","frutto","lutto","brutto"],
+  "-egno": ["disdegno","segno","regno","impegno","disegno","sdegno","contegno","ingegno","legno","sostegno","pegno","ritegno","disimpegno","contrassegno","insegno","consegno","assegno"],
+  "-ume": ["fiume","lume","volume","costume","acume","bitume","legume","albume","cardume","presume","assume","riassume"],
+  "-enza": ["presenza","assenza","coscienza","pazienza","violenza","resistenza","esistenza","differenza","indifferenza","intelligenza","esperienza","conoscenza","potenza","impotenza","decadenza","rinascenza","effervescenza","trasparenza","apparenza","decenza"]
 };
 
 var THEMES = [
@@ -573,9 +661,26 @@ function pick(arr,rng){return arr[Math.floor((rng||Math.random)()*arr.length)];}
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show");},2600);}
 
 function effectivePace(){ return state.mode==="drop" ? state.dropEvery*16 : state.pace; }
-function totalWords(){ return state.mode==="drop" ? state.dropCount : Math.round(state.bars*16/state.pace); }
+function totalWords(){
+  if(state.mode==="minute") return 3;
+  return state.mode==="drop" ? state.dropCount : Math.round(state.bars*16/state.pace);
+}
+/* words inside one quartina (4 bars) at the current pace:
+   every 2 bars -> 2, every bar -> 4, every 2 beats -> 8 */
+function quartinaSize(){ return Math.max(1, Math.round(64/state.pace)); }
+function rhymeMode(){ return state.mode==="grid"||state.mode==="big"||state.mode==="chain"; }
+function fmtClock(secs){
+  secs=Math.max(0,Math.ceil(secs));
+  return Math.floor(secs/60)+":"+((secs%60)<10?"0":"")+(secs%60);
+}
+function minuteLeft(){
+  if(!state.playing && !state.finished) return 60;
+  var elapsed=state.step*(60/state.bpm/4);
+  return Math.max(0,60-elapsed);
+}
 function syncDropBars(){ if(state.mode==="drop") state.bars = state.dropEvery*state.dropCount; }
 function wordVisible(idx){
+  if(state.mode==="minute") return true; /* all 3 words visible: you plan how to fit them in */
   if(state.reveal==="all" || state.finished) return true;
   if(idx<=state.wordIndex) return true;
   /* only the next word is peeked, and never in Drop: there the surprise is the game */
@@ -585,17 +690,28 @@ function wordVisible(idx){
 function generateWords(rng){
   var n = totalWords(), out = [], i;
   state.theme = null; state.family = null;
-  if(state.custom && state.custom.length){
+  if(state.mode==="minute"){
+    /* 3 random words, unrelated on purpose: the game is fitting them in */
+    var mpool = shuffle(state.custom && state.custom.length>=3 ? state.custom : BANKS[state.diff], rng);
+    out = mpool.slice(0,3);
+  } else if(state.custom && state.custom.length){
     var pool = shuffle(state.custom, rng);
     for(i=0;i<n;i++) out.push(pool[i%pool.length]);
-  } else if(state.mode==="chain"){
-    var fams = shuffle(Object.keys(FAMILIES), rng);
-    var perFamily = Math.max(2, Math.round(4*16/state.pace)); /* new family every 4 bars */
-    var fi = 0;
+  } else if(rhymeMode()){
+    /* one rhyme for the whole quartina, then the next quartina changes rhyme */
+    var easyFams = ["-ore","-ita","-are","-ino","-ano","-etto","-otto / -utto","-egno"];
+    var famNames = state.diff==="facile" ? easyFams : Object.keys(FAMILIES);
+    var fams = shuffle(famNames, rng);
+    var perFamily = quartinaSize();
+    var used = {}, fi = 0;
     while(out.length < n){
       var fam = fams[fi % fams.length]; fi++;
       var ws = shuffle(FAMILIES[fam], rng);
-      for(i=0;i<perFamily && out.length<n;i++) out.push({w:ws[i%ws.length], fam:fam});
+      if(state.diff==="facile") ws.sort(function(a,b){return a.length-b.length;});
+      if(state.diff==="difficile") ws.sort(function(a,b){return b.length-a.length;});
+      var fresh = ws.filter(function(w){return !used[w];});
+      var take = (fresh.length>=perFamily ? fresh : ws).slice(0,perFamily);
+      take.forEach(function(w){ used[w]=1; if(out.length<n) out.push({w:w, fam:fam}); });
     }
     state.words = out.map(function(o){return o.w;});
     state.families = out.map(function(o){return o.fam;});
@@ -628,8 +744,20 @@ function renderWords(){
     grid.appendChild(d);
   });
   stage.classList.toggle("mode-big", state.mode==="big" || state.mode==="chain" || state.mode==="drop");
+  stage.classList.toggle("mode-minute", state.mode==="minute");
+  if(state.mode==="minute"){
+    var mw=$("minuteWords"); mw.innerHTML="";
+    state.words.forEach(function(w,i){
+      var b=document.createElement("button");
+      b.className="minuteword"; b.dataset.idx=i;
+      b.innerHTML='<span class="tick" aria-hidden="true">✓</span><span></span>';
+      b.lastChild.textContent=w;
+      b.setAttribute("aria-label","Segna «"+w+"» come inserita");
+      mw.appendChild(b);
+    });
+  }
   $("themeLine").innerHTML = state.theme ? "Tema: <b>"+state.theme.name+"</b>" :
-    (state.mode==="chain" ? "Stessa desinenza per 4 barre, poi cambia." :
+    (state.mode==="minute" ? "Tre parole casuali, <b>un minuto</b> per inserirle tutte." :
     (state.mode==="drop" ? "Freestyle libero: una parola a sorpresa ogni <b>"+state.dropEvery+" barre</b>, mettila nella strofa appena cade." :
     (state.custom ? "Le tue parole." : "")));
   paintWords();
@@ -647,6 +775,10 @@ function paintWords(){
     cells[i].classList.toggle("done", idx<state.wordIndex || (state.finished && idx<=state.wordIndex));
     cells[i].classList.toggle("hit", state.marks[idx]==="hit");
     cells[i].classList.toggle("miss", state.marks[idx]==="miss");
+    var qs=quartinaSize();
+    cells[i].classList.toggle("quartina",
+      rhymeMode() && !state.custom && state.playing && state.wordIndex>=0 &&
+      Math.floor(idx/qs)===Math.floor(state.wordIndex/qs));
   }
   var cur = state.words[state.wordIndex];
   var nxt = state.words[state.wordIndex+1];
@@ -657,7 +789,25 @@ function paintWords(){
   else bigText = "?";
   big.textContent = bigText;
   big.className = "now" + (bigText.length>9 ? " long" : "");
-  if(state.mode==="drop"){
+  if(state.mode==="minute"){
+    var left=minuteLeft(), taken=state.marks.filter(function(m){return m==="hit";}).length;
+    var timer=$("minuteTimer");
+    timer.textContent=fmtClock(left);
+    timer.classList.toggle("urgent", state.playing && left<=10 && taken<3);
+    var firstOpen=state.marks.indexOf(null);
+    var cards=$("minuteWords").children;
+    for(var ci=0;ci<cards.length;ci++){
+      cards[ci].classList.toggle("taken", state.marks[ci]==="hit");
+      cards[ci].classList.toggle("missed", state.marks[ci]==="miss");
+      cards[ci].classList.toggle("next", state.playing && ci===firstOpen);
+    }
+    $("minuteNote").textContent = !state.playing && !state.finished
+      ? "3 parole, 1 minuto: inseriscile tutte nel freestyle, poi toccale per segnarle."
+      : taken===3 ? "Tutte e tre dentro. Chiudi la strofa in bellezza."
+      : state.finished ? "Tempo scaduto: "+taken+" su 3 inserite."
+      : taken+" su 3 inserite · toccale appena le metti nella strofa";
+    $("bigNext").textContent=""; $("historyLine").innerHTML=""; $("familyLine").textContent="";
+  } else if(state.mode==="drop"){
     if(!state.playing) $("bigNext").textContent = state.finished ? "" : "premi Parti: la prima parola cade sulla prima barra";
     else if(state.wordIndex<0) $("bigNext").textContent = "la prima parola sta per cadere…";
     else if(!nxt) $("bigNext").textContent = "ultima parola: chiudi forte";
@@ -673,11 +823,19 @@ function paintWords(){
       ? (state.wordIndex<0 ? "si parte…" : (nxt ? "poi: <b>"+nxt+"</b>" : "ultima!"))
       : (state.finished ? "" : "premi Parti");
     $("historyLine").innerHTML = "";
-    $("familyLine").textContent = (state.mode==="chain" && state.families)
-      ? "rima in " + (state.families[Math.max(0,state.wordIndex)]||"") : "";
+    $("familyLine").textContent = (rhymeMode() && state.families)
+      ? "quartina "+(Math.floor(Math.max(0,state.wordIndex)/quartinaSize())+1)+
+        " · rima in " + (state.families[Math.max(0,state.wordIndex)]||"") : "";
+  }
+  if(rhymeMode() && state.families && !state.custom){
+    var q=Math.floor(Math.max(0,state.wordIndex)/quartinaSize());
+    $("themeLine").innerHTML = "Quartina <b>"+(q+1)+"</b> · rima in <b>"+
+      (state.families[Math.max(0,state.wordIndex)]||"")+"</b> · la prossima quartina cambia rima";
   }
   var bar = state.playing ? Math.min(state.bars, Math.floor(state.step/16)+1) : 0;
-  $("barCount").textContent = "Barra " + bar + " / " + state.bars;
+  $("barCount").textContent = state.mode==="minute"
+    ? fmtClock(minuteLeft())+" / 1:00"
+    : "Barra " + bar + " / " + state.bars;
   $("progressBar").style.width = state.totalSteps ? Math.min(100, state.step/state.totalSteps*100)+"%" : "0%";
   $("streakLine").textContent = state.streak>=3 ? state.streak+" di fila" : "";
 }
@@ -793,6 +951,7 @@ function onStep(step){
   state.countIn=null;
   state.step=step;
   paintDots(step%16);
+  if(state.mode==="minute"){ paintWords(); return; }
   var wi=Math.floor(step/effectivePace());
   if(wi!==state.wordIndex){
     var prevPage=state.wordIndex>=0?Math.floor(state.wordIndex/16):0;
@@ -829,7 +988,9 @@ function startGame(){
   state.finished=false; state.paused=false; state.playing=true; state.countIn=null;
   state.step=0; state.wordIndex=-1; state.streak=0; state.bestStreak=0;
   state.marks=state.words.map(function(){return null;});
-  state.totalSteps=state.bars*16;
+  state.totalSteps = state.mode==="minute"
+    ? Math.round(60/(60/state.bpm/4)) /* 60 seconds exactly, whatever the BPM */
+    : state.bars*16;
   schedStep=-16; uiQueue=[];
   nextStepTime=AC.currentTime+.08;
   renderWords();
@@ -854,11 +1015,15 @@ function finish(){
   var hits=state.marks.filter(function(m){return m==="hit";}).length;
   var marked=state.marks.filter(function(m){return m;}).length;
   stopGame();
-  state.finished=true; state.wordIndex=state.words.length-1;
+  state.finished=true;
+  if(state.mode!=="minute") state.wordIndex=state.words.length-1;
   $("summaryScore").textContent=hits+"/"+state.words.length;
   $("summaryTitle").textContent = hits===state.words.length&&marked ? "Perfetto." :
     hits>=state.words.length*.75 ? "Forte." : hits>=state.words.length*.4 ? "Ci sei quasi." : "Fine.";
-  $("summaryText").textContent = marked===0
+  $("summaryText").textContent = state.mode==="minute"
+    ? (hits===3 ? "Tre parole su tre in un minuto. Chiudi chiedendo: «Tu ce la fai in 60 secondi?»"
+                : "Hai inserito "+hits+" parole su 3 in un minuto. Rigioca con tre parole nuove.")
+    : marked===0
     ? "Non hai segnato prese/saltate: usa ✓ e ✕ mentre rappi, o Spazio/X da tastiera."
     : "Serie migliore: "+state.bestStreak+" di fila. Chiudi il video chiedendo: «Tu quante ne prendi?»";
   $("summary").classList.add("show");
@@ -894,12 +1059,30 @@ $("againBtn").addEventListener("click",startGame);
 $("newWordsBtn2").addEventListener("click",function(){ $("summary").classList.remove("show"); state.wordIndex=-1; generateWords(); });
 
 function mark(kind){
+  if(state.mode==="minute"){
+    if(!state.playing){ toast("Parti prima, poi segna le parole"); return; }
+    var open=state.marks.indexOf(null);
+    if(open<0){ toast("Tutte e tre già segnate"); return; }
+    state.marks[open]=kind;
+    if(kind==="hit"){ state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak); }
+    else state.streak=0;
+    paintWords(); return;
+  }
   if(!state.playing || state.wordIndex<0) { toast("Parti prima, poi segna le parole"); return; }
   state.marks[state.wordIndex]=kind;
   if(kind==="hit"){ state.streak++; state.bestStreak=Math.max(state.bestStreak,state.streak); }
   else state.streak=0;
   paintWords();
 }
+$("minuteWords").addEventListener("click",function(e){
+  var b=e.target.closest(".minuteword"); if(!b) return;
+  if(!state.playing){ toast("Premi Parti: hai un minuto per inserirle"); return; }
+  var idx=+b.dataset.idx;
+  state.marks[idx] = state.marks[idx]==="hit" ? null : "hit";
+  var taken=state.marks.filter(function(m){return m==="hit";}).length;
+  state.streak=taken; state.bestStreak=Math.max(state.bestStreak,taken);
+  paintWords();
+});
 $("hitBtn").addEventListener("click",function(){mark("hit");});
 $("missBtn").addEventListener("click",function(){mark("miss");});
 document.addEventListener("keydown",function(e){
@@ -925,6 +1108,7 @@ function setBeat(beat,keepBpm){
     c.classList.toggle("on", c.dataset.beat===beat.id && !state.isUpload);
   });
   loadBeat(beat).catch(function(){ toast("Beat «"+beat.name+"» non caricato: riprova"); });
+  updateSetupSummary();
   updateCaption();
 }
 var beatChips=$("beatChips");
@@ -943,6 +1127,7 @@ customChip.addEventListener("click",function(){
   document.querySelectorAll("#beatChips .chip").forEach(function(c){c.classList.remove("on");});
   customChip.classList.add("on");
   $("beatName").innerHTML="Il tuo beat <span>"+state.bpm+" BPM</span>";
+  updateSetupSummary();
   updateCaption();
 });
 beatChips.appendChild(customChip);
@@ -950,6 +1135,7 @@ beatChips.appendChild(customChip);
 $("bpm").addEventListener("input",function(){
   state.bpm=+this.value; $("bpmOut").textContent=state.bpm;
   $("beatName").innerHTML=state.beatLabel+" <span>"+state.bpm+" BPM</span>";
+  updateSetupSummary();
   if(state.mode==="drop") updateDropInfo();
 });
 $("vol").addEventListener("input",function(){
@@ -975,12 +1161,43 @@ $("beatFile").addEventListener("change",function(){
 
 function resetRun(){ stopGame(); state.finished=false; state.wordIndex=-1; $("summary").classList.remove("show"); }
 function updateModeUI(){
-  var drop = state.mode==="drop";
+  var drop = state.mode==="drop", minute = state.mode==="minute";
   $("dropSettings").hidden = !drop;
-  $("barsSection").hidden = drop;
-  $("paceSection").hidden = drop;
+  $("minuteSettings").hidden = !minute;
+  $("revealSection").hidden = drop || minute;
+  $("barsSection").hidden = drop || minute;
+  $("paceSection").hidden = drop || minute;
   if(drop){ syncDropBars(); updateDropInfo(); }
+  updateSetupSummary();
 }
+var MODE_NAMES={grid:"Griglia 4×4",big:"Una parola",chain:"Catena di rime",theme:"Tema",drop:"Drop sorpresa",minute:"1 minuto · 3 parole"};
+function updateSetupSummary(){
+  $("beatSummary").textContent = state.beatLabel+" · "+state.bpm+" BPM";
+  $("modeSummary").textContent = MODE_NAMES[state.mode] +
+    (state.mode==="minute" ? "" :
+     state.mode==="drop" ? " · ogni "+state.dropEvery+" barre" :
+     " · "+state.bars+" barre");
+}
+/* setup panels collapse to a one-line summary on phones, so beat and mode
+   sit right above the stage without pushing it off screen */
+function setPanel(panelId,headId,open){
+  $(panelId).classList.toggle("collapsed",!open);
+  $(headId).setAttribute("aria-expanded",String(open));
+}
+[["beatPanel","beatPanelHead"],["modePanel","modePanelHead"]].forEach(function(pair){
+  $(pair[1]).addEventListener("click",function(){
+    setPanel(pair[0],pair[1],$(pair[0]).classList.contains("collapsed"));
+  });
+});
+if(window.matchMedia && window.matchMedia("(max-width:880px)").matches){
+  setPanel("beatPanel","beatPanelHead",false);
+  setPanel("modePanel","modePanelHead",false);
+}
+$("readyBtn").addEventListener("click",function(){
+  setPanel("beatPanel","beatPanelHead",false);
+  setPanel("modePanel","modePanelHead",false);
+  stage.scrollIntoView({behavior:"smooth",block:"start"});
+});
 function updateDropInfo(){
   var secs = state.dropEvery*state.dropCount*4*60/state.bpm;
   var m = Math.floor(secs/60), s = Math.round(secs%60);
@@ -994,10 +1211,10 @@ chipGroup("modeChips","mode",function(v){
   updateModeUI(); generateWords();
 });
 chipGroup("revealChips","reveal",function(v){ state.reveal=v; paintWords(); });
-chipGroup("dropEveryChips","drop",function(v){ resetRun(); state.dropEvery=+v; syncDropBars(); updateDropInfo(); generateWords(); });
+chipGroup("dropEveryChips","drop",function(v){ resetRun(); state.dropEvery=+v; syncDropBars(); updateDropInfo(); updateSetupSummary(); generateWords(); });
 chipGroup("dropCountChips","count",function(v){ resetRun(); state.dropCount=+v; syncDropBars(); updateDropInfo(); generateWords(); });
 chipGroup("diffChips","diff",function(v){ resetRun(); state.diff=v; generateWords(); });
-chipGroup("barsChips","bars",function(v){ resetRun(); state.bars=+v; generateWords(); });
+chipGroup("barsChips","bars",function(v){ resetRun(); state.bars=+v; updateSetupSummary(); generateWords(); });
 chipGroup("paceChips","pace",function(v){ resetRun(); state.pace=+v; generateWords(); });
 
 $("applyCustom").addEventListener("click",function(){
@@ -1017,14 +1234,16 @@ var seed=0; for(var i=0;i<dateKey.length;i++) seed=(seed*31+dateKey.charCodeAt(i
 var dailyRng=mulberry32(seed);
 var daily={
   beat: pick(BEATS,dailyRng),
-  mode: pick(["grid","grid","chain","theme","big"],dailyRng),
+  mode: pick(["grid","grid","chain","theme","big","minute"],dailyRng),
   diff: pick(["medio","medio","difficile","facile"],dailyRng),
   bars: pick([16,16,8,32],dailyRng)
 };
-var modeNames={grid:"Griglia 4×4",big:"Una parola",chain:"Catena di rime",theme:"Tema",drop:"Drop sorpresa"};
+var modeNames=MODE_NAMES;
 var dateLabel=today.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
 $("dailyTitle").textContent="Sfida di oggi · "+dateLabel;
-$("dailyDesc").textContent=daily.beat.name+" "+daily.beat.bpm+" BPM · "+modeNames[daily.mode]+" · "+daily.diff+" · "+daily.bars+" barre. Uguale per tutto il giorno: è la puntata di oggi.";
+$("dailyDesc").textContent=daily.beat.name+" "+daily.beat.bpm+" BPM · "+modeNames[daily.mode]+" · "+daily.diff+
+  (daily.mode==="minute" ? " · 3 parole in 60 secondi" : " · "+daily.bars+" barre")+
+  ". Uguale per tutto il giorno: è la puntata di oggi.";
 
 function syncChips(id,attr,val){
   document.querySelectorAll("#"+id+" .chip").forEach(function(c){
@@ -1038,6 +1257,10 @@ $("dailyBtn").addEventListener("click",function(){
   syncChips("barsChips","bars",daily.bars); syncChips("paceChips","pace",16);
   setBeat(daily.beat);
   updateModeUI();
+  if(window.matchMedia && window.matchMedia("(max-width:880px)").matches){
+    setPanel("beatPanel","beatPanelHead",false);
+    setPanel("modePanel","modePanelHead",false);
+  }
   state.finished=false; state.wordIndex=-1;
   generateWords(mulberry32(seed+7));
   stage.scrollIntoView({behavior:"smooth",block:"start"});
@@ -1197,7 +1420,7 @@ function drawFrame(){
   c.fillText($("barCount").textContent,RW-RMX,215);
   c.textAlign="left"; c.font="600 42px 'Barlow',sans-serif"; c.fillStyle="#aca0cc";
   c.fillText(state.beatLabel+" · "+state.bpm+" BPM · "+
-    {grid:"Griglia 4×4",big:"Una parola",chain:"Catena di rime",theme:"Tema",drop:"Drop sorpresa"}[state.mode],RMX,272);
+    MODE_NAMES[state.mode],RMX,272);
   /* beat dots + progress */
   var curBeat = state.countIn ? state.countIn-1 : (state.playing ? Math.floor((state.step%16)/4) : -1);
   for(var d=0;d<4;d++){
@@ -1217,7 +1440,41 @@ function drawFrame(){
       c.fillText(line,RW/2,432+i*50);
     });
   }
-  if(state.mode==="grid"||state.mode==="theme"){
+  if(state.mode==="minute"){
+    c.textAlign="center"; c.textBaseline="alphabetic";
+    c.font="800 190px 'Barlow Condensed',sans-serif";
+    c.fillStyle=$("minuteTimer").classList.contains("urgent")?"#ff5d73":"#ffb52e";
+    c.shadowColor="rgba(0,0,0,.7)"; c.shadowBlur=30;
+    c.fillText($("minuteTimer").textContent,RW/2,690);
+    c.shadowBlur=0;
+    var firstOpen=state.marks.indexOf(null);
+    state.words.forEach(function(w,i){
+      var y=770+i*215, h=175;
+      var taken=state.marks[i]==="hit", missed=state.marks[i]==="miss";
+      c.fillStyle=taken?"rgba(61,220,151,.20)":i===firstOpen&&state.playing?"rgba(255,181,46,.20)":"rgba(12,8,24,.68)";
+      rr(c,RMX,y,W,h,30); c.fill();
+      c.lineWidth=4;
+      c.strokeStyle=taken?"#3ddc97":missed?"#ff5d73":i===firstOpen&&state.playing?"#ffb52e":"rgba(255,255,255,.3)";
+      rr(c,RMX,y,W,h,30); c.stroke();
+      c.beginPath(); c.arc(RMX+78,y+h/2,38,0,Math.PI*2);
+      c.fillStyle=taken?"#3ddc97":"transparent"; c.fill();
+      c.lineWidth=4; c.strokeStyle=taken?"#3ddc97":"#9d6bff"; c.stroke();
+      if(taken){
+        c.font="800 52px 'Barlow',sans-serif"; c.fillStyle="#06251a";
+        c.textAlign="center"; c.textBaseline="middle";
+        c.fillText("✓",RMX+78,y+h/2+3); c.textBaseline="alphabetic";
+      }
+      fitFont(c,w.toUpperCase(),W-210,104,"800");
+      c.textAlign="left"; c.textBaseline="middle";
+      c.fillStyle=taken?"#3ddc97":missed?"#ff5d73":"#f5f1ff";
+      c.fillText(w.toUpperCase(),RMX+150,y+h/2+4);
+      c.textBaseline="alphabetic";
+    });
+    c.textAlign="center"; c.font="600 44px 'Barlow',sans-serif"; c.fillStyle="#d9d0f5";
+    wrapLines(c,$("minuteNote").textContent,W).slice(0,2).forEach(function(line,i){
+      c.fillText(line,RW/2,1465+i*56);
+    });
+  } else if(state.mode==="grid"||state.mode==="theme"){
     var page=state.wordIndex>=0?Math.floor(state.wordIndex/16):0;
     var slice=state.words.slice(page*16,page*16+16);
     var gap=18, cw=(W-gap*3)/4, ch=192, top=540;
@@ -1266,7 +1523,7 @@ function drawFrame(){
       wrapLines(c,hist,W).slice(0,2).forEach(function(line,i){ c.fillText(line,RW/2,1300+i*52); });
     }
   }
-  if(state.streak>=3){
+  if(state.streak>=3 && state.mode!=="minute"){
     c.textAlign="center"; c.font="700 44px 'Barlow',sans-serif"; c.fillStyle="#ffd166";
     c.fillText(state.streak+" di fila",RW/2,1470);
   }
@@ -1415,11 +1672,18 @@ $("recordBtn").addEventListener("click",function(){
 function updateCaption(){
   var beatLabel=state.isUpload?"un mio beat":"«"+state.beat.name+"» "+state.bpm+" BPM";
   $("captionBox").textContent=
-    "KINTSUGI BARS — "+(state.mode==="drop"
+    "KINTSUGI BARS — "+(state.mode==="minute"
+      ? "3 parole casuali, 1 minuto per inserirle tutte"
+      : state.mode==="drop"
       ? "una parola a sorpresa ogni "+state.dropEvery+" barre"
+      : rhymeMode() && !state.custom
+      ? "ogni quartina una rima, poi cambia"
       : "le parole si scoprono una alla volta")+"\n"+
-    state.bars+" barre, "+state.words.length+" parole da prendere a tempo su "+beatLabel+".\n"+
-    "Tu quante ne prendi senza saltarne una?\n"+
+    (state.mode==="minute"
+      ? "Tre parole da infilare nel freestyle entro 60 secondi su "+beatLabel+".\n"+
+        "Tu ce la fai in un minuto?\n"
+      : state.bars+" barre, "+state.words.length+" parole da prendere a tempo su "+beatLabel+".\n"+
+        "Tu quante ne prendi senza saltarne una?\n")+
     "#KintsugiBars #KintsugiRecords #freestyle #rapitaliano #fabienph";
 }
 $("copyCaption").addEventListener("click",function(){
