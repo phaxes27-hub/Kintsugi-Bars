@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
-<title>Kintsugi Bars — Fabien PH · Kintsugi Records</title>
+<link rel="icon" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Kintsugi Bars">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<meta name="theme-color" content="#0c0913">
 
+<title>Kintsugi Bars — Fabien PH · Kintsugi Records</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -318,6 +318,60 @@ textarea{
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
+/* ---------- sfida 2 telefoni ---------- */
+.challenge .primarybtn{
+  width:100%;border:0;border-radius:16px;padding:15px;margin-top:12px;
+  background:linear-gradient(100deg,var(--amber),#ff9d2e);color:#1c1300;
+  font-weight:800;font-size:16.5px;
+}
+.challenge .primarybtn:hover{background:var(--amber2)}
+.challenge .primarybtn:disabled{opacity:.45;cursor:not-allowed}
+.challenge h4{margin:16px 0 8px;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.challenge .created{
+  margin-top:14px;background:var(--bg2);border:1px solid var(--amber);
+  border-radius:14px;padding:14px;text-align:center;
+}
+.challenge .created[hidden]{display:none}
+.challenge .code{
+  font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:38px;
+  letter-spacing:.14em;color:var(--amber);line-height:1.1;overflow-wrap:anywhere;
+}
+.challenge .countline{font-weight:700;font-size:16px;margin-top:6px}
+.challenge .countline b{color:var(--amber2);font-variant-numeric:tabular-nums}
+.challenge .created p{color:var(--muted);font-size:13.5px;margin:8px 0 0;line-height:1.45}
+.challenge .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.challenge .row .tbtn{flex:1}
+.challenge .armbtn{
+  flex:2;border:0;border-radius:16px;padding:14px;font-weight:800;font-size:16px;
+  background:linear-gradient(100deg,var(--violet),#7c3aed);color:#fff;
+}
+.challenge .armbtn:disabled{opacity:.45;cursor:not-allowed}
+.vsdivider{display:flex;align-items:center;gap:12px;margin:20px 0 4px;color:var(--muted);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.vsdivider::before,.vsdivider::after{content:"";flex:1;height:1px;background:var(--line)}
+.challengeinput{
+  width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--text);
+  padding:14px;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:26px;
+  letter-spacing:.16em;text-transform:uppercase;text-align:center;
+}
+.challengeinput::placeholder{color:#5d4f87}
+.challengestatus{color:var(--muted);font-size:14px;line-height:1.5;margin:12px 0 0;min-height:21px}
+.challengestatus b{color:var(--amber2)}
+.challengeoverlay{
+  position:absolute;left:50%;top:92px;transform:translateX(-50%);z-index:8;
+  display:none;align-items:center;gap:12px;max-width:94%;
+  background:rgba(12,8,24,.88);border:1px solid var(--amber);border-radius:999px;
+  padding:9px 10px 9px 18px;font-weight:800;font-size:16px;white-space:nowrap;
+}
+.challengeoverlay.show{display:inline-flex}
+.challengeoverlay b{color:var(--amber);font-variant-numeric:tabular-nums}
+.challengeoverlay button{
+  border:1px solid var(--line);background:var(--panel2);border-radius:999px;
+  padding:7px 13px;font-weight:700;font-size:13.5px;min-height:36px;
+}
+body.challenge-armed .setup,body.challenge-armed .extras,
+body.challenge-armed .daily,body.challenge-armed .listen{pointer-events:none;opacity:.55}
+body.challenge-armed .top{pointer-events:none;opacity:.55}
+
 /* video mode */
 body.video .top,body.video .daily,body.video .listen,body.video .setup,body.video .extras,body.video .markrow,body.video .hint,body.video .recresult{display:none}
 body.video .wrap{max-width:640px;padding:10px 10px 24px}
@@ -377,6 +431,10 @@ body.video #exitVideo{display:inline-flex}
           <p class="minutenote" id="minuteNote">3 parole, 1 minuto: inseriscile tutte nel freestyle, poi toccale per segnarle.</p>
         </div>
         <div class="recbadge" id="recBadge" aria-hidden="true"><i></i>REC</div>
+        <div class="challengeoverlay" id="challengeOverlay">
+          <span id="challengeOverlayText">Sfida parte tra <b>1:00</b></span>
+          <button id="cancelChallengeBtn" type="button">Annulla</button>
+        </div>
 
         <video id="cam" autoplay playsinline muted aria-label="La tua camera"></video>
         <div class="countdown" id="countdown" aria-hidden="true">4</div>
@@ -419,6 +477,49 @@ body.video #exitVideo{display:inline-flex}
     </div>
 
     <div class="setup">
+      <section class="panel challenge" id="challengePanel">
+        <button class="panelhead" id="challengePanelHead" aria-expanded="true" aria-controls="challengePanelBody">
+          <h3>Sfida 2 telefoni</h3>
+          <span class="panelsummary" id="challengeSummary">stesso beat · stesse parole</span>
+          <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="panelbody" id="challengePanelBody">
+        <p class="sub">Uno crea la sfida, l'altro entra col codice. L'orario di partenza è dentro il codice: i due telefoni partono <b>da soli allo stesso secondo</b>, con lo stesso beat e le stesse parole — nella stessa stanza o a distanza. Ognuno registra il suo video, poi li montate affiancati.</p>
+        <h4>Quando si parte</h4>
+        <div class="chips" id="delayChips">
+          <button class="chip" data-delay="30">30s · stessa stanza</button>
+          <button class="chip on" data-delay="60">1 min · a distanza</button>
+          <button class="chip" data-delay="120">2 min · con calma</button>
+        </div>
+        <h4>Il mio video</h4>
+        <div class="chips" id="challengeVideoChips">
+          <button class="chip on" data-cvideo="rec">Registra il mio video</button>
+          <button class="chip" data-cvideo="play">Solo gioco, senza video</button>
+        </div>
+        <button class="primarybtn" id="createChallengeBtn">Crea sfida con beat e modalità scelti</button>
+        <div class="created" id="challengeCreated" hidden>
+          <div class="code" id="challengeCodeText"></div>
+          <div class="countline" id="challengeCountdown"></div>
+          <p>Manda questo codice all'altro telefono (WhatsApp, DM, a voce), poi armati anche tu: allo zero partite insieme, senza premere niente.</p>
+          <div class="row">
+            <button class="tbtn" id="copyChallengeBtn">Copia codice</button>
+            <button class="armbtn" id="armChallengeBtn">Sono pronto — armati</button>
+          </div>
+        </div>
+        <div class="vsdivider">Hai ricevuto un codice?</div>
+        <input class="challengeinput" id="challengeInput" type="text" placeholder="XXXX-XXXX-XXXX-XXXX"
+          autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"
+          aria-label="Codice sfida ricevuto">
+        <button class="primarybtn" id="joinChallengeBtn">Entra nella sfida e armati</button>
+        <p class="challengestatus" id="challengeStatus" aria-live="polite">Chi crea sceglie beat e modalità qui sotto. La sfida usa i beat della libreria e le parole del gioco: beat caricati e parole tue non si possono condividere col codice.</p>
+        <ol class="steps" style="margin-top:12px">
+          <li><b>Prima volta:</b> fai una prova con <b>Registra video</b> per dare i permessi di camera e microfono, così allo zero non si perde tempo.</li>
+          <li>Entrambi armati <b>prima</b> dello zero, app aperta e schermo acceso, orario del telefono in automatico.</li>
+          <li>A fine take ognuno scarica il suo video: il codice sfida resta impresso nel video, così i due take si riconoscono.</li>
+        </ol>
+        </div>
+      </section>
+
       <section class="panel" id="beatPanel">
         <button class="panelhead" id="beatPanelHead" aria-expanded="true" aria-controls="beatPanelBody">
           <h3>Beat</h3>
@@ -756,23 +857,23 @@ var THEMES = [
 /* Fabien PH fixed library. BPM measured from each file so the word grid
    lands on the beat's bars; the slider can fine-tune if needed. */
 var BEATS = [
- {id:"money-tree",       name:"Money Tree",       bpm:70,   src:"assets/beats/money-tree.mp3"},
- {id:"club-bounce-2",    name:"Club Bounce 2",    bpm:106,  src:"assets/beats/club-bounce-2.mp3"},
- {id:"2000-vibes",       name:"2000 Vibes",       bpm:93,   src:"assets/beats/2000-vibes.mp3"},
- {id:"freestyle-flow",   name:"Freestyle Flow",   bpm:79,   src:"assets/beats/freestyle-flow.mp3"},
- {id:"vinyl-scratch",    name:"Vinyl Scratch",    bpm:92.5, src:"assets/beats/vinyl-scratch.mp3"},
- {id:"2000-vibes-2",     name:"2000 Vibes 2",     bpm:92,   src:"assets/beats/2000-vibes-2.mp3"},
- {id:"vinyl-chops-vol-2",name:"Vinyl Chops Vol 2",bpm:91.5, src:"assets/beats/vinyl-chops-vol-2.mp3"},
- {id:"street-smarts-2",  name:"Street Smarts 2",  bpm:92,   src:"assets/beats/street-smarts-2.mp3"},
- {id:"concrete-dreams-2",name:"Concrete Dreams 2",bpm:71.5, src:"assets/beats/concrete-dreams-2.mp3"},
- {id:"concrete-dreams",  name:"Concrete Dreams",  bpm:71,   src:"assets/beats/concrete-dreams.mp3"},
- {id:"vinyl-scratch-2",  name:"Vinyl Scratch 2",  bpm:94,   src:"assets/beats/vinyl-scratch-2.mp3"},
- {id:"vinyl-chops-vol",  name:"Vinyl Chops Vol",  bpm:93,   src:"assets/beats/vinyl-chops-vol.mp3"},
- {id:"money-tree-2",     name:"Money Tree 2",     bpm:69.5, src:"assets/beats/money-tree-2.mp3"},
- {id:"stillness-speaks", name:"Stillness Speaks", bpm:81,   src:"assets/beats/stillness-speaks.mp3"},
- {id:"freestyle-flow-2", name:"Freestyle Flow 2", bpm:75,   src:"assets/beats/freestyle-flow-2.mp3"},
- {id:"club-bounce",      name:"Club Bounce",      bpm:101,  src:"assets/beats/club-bounce.mp3"},
- {id:"street-smarts",    name:"Street Smarts",    bpm:92,   src:"assets/beats/street-smarts.mp3"}
+ {id:"money-tree", name:"Money Tree", bpm:70, src:"assets/beats/money-tree.mp3"},
+ {id:"club-bounce-2", name:"Club Bounce 2", bpm:106, src:"assets/beats/club-bounce-2.mp3"},
+ {id:"2000-vibes", name:"2000 Vibes", bpm:93, src:"assets/beats/2000-vibes.mp3"},
+ {id:"freestyle-flow", name:"Freestyle Flow", bpm:79, src:"assets/beats/freestyle-flow.mp3"},
+ {id:"vinyl-scratch", name:"Vinyl Scratch", bpm:92.5, src:"assets/beats/vinyl-scratch.mp3"},
+ {id:"2000-vibes-2", name:"2000 Vibes 2", bpm:92, src:"assets/beats/2000-vibes-2.mp3"},
+ {id:"vinyl-chops-vol-2", name:"Vinyl Chops Vol 2", bpm:91.5, src:"assets/beats/vinyl-chops-vol-2.mp3"},
+ {id:"street-smarts-2", name:"Street Smarts 2", bpm:92, src:"assets/beats/street-smarts-2.mp3"},
+ {id:"concrete-dreams-2", name:"Concrete Dreams 2", bpm:71.5, src:"assets/beats/concrete-dreams-2.mp3"},
+ {id:"concrete-dreams", name:"Concrete Dreams", bpm:71, src:"assets/beats/concrete-dreams.mp3"},
+ {id:"vinyl-scratch-2", name:"Vinyl Scratch 2", bpm:94, src:"assets/beats/vinyl-scratch-2.mp3"},
+ {id:"vinyl-chops-vol", name:"Vinyl Chops Vol", bpm:93, src:"assets/beats/vinyl-chops-vol.mp3"},
+ {id:"money-tree-2", name:"Money Tree 2", bpm:69.5, src:"assets/beats/money-tree-2.mp3"},
+ {id:"stillness-speaks", name:"Stillness Speaks", bpm:81, src:"assets/beats/stillness-speaks.mp3"},
+ {id:"freestyle-flow-2", name:"Freestyle Flow 2", bpm:75, src:"assets/beats/freestyle-flow-2.mp3"},
+ {id:"club-bounce", name:"Club Bounce", bpm:101, src:"assets/beats/club-bounce.mp3"},
+ {id:"street-smarts", name:"Street Smarts", bpm:92, src:"assets/beats/street-smarts.mp3"}
 ];
 
 /* ================= STATE ================= */
@@ -783,7 +884,9 @@ var state = {
   words: [], marks: [], theme: null, family: null, custom: null,
   playing: false, paused: false, finished: false, countIn: null, recording: false,
   step: 0, totalSteps: 0, wordIndex: -1, streak: 0, bestStreak: 0,
-  dailySeed: null, lastMinute: [], lastFamilies: []
+  dailySeed: null, lastMinute: [], lastFamilies: [],
+  challengeDelay: 60, challengeRecord: true,
+  challengeArmed: false, challengeCode: null, challengeStartAt: 0
 };
 var $ = function(id){ return document.getElementById(id); };
 var stage=$("stage"), grid=$("grid");
@@ -1032,7 +1135,9 @@ function paintWords(){
     $("themeLine").innerHTML = "Quartina <b>"+(q+1)+"</b> · rima in <b>"+
       (state.families[Math.max(0,state.wordIndex)]||"")+"</b> · la prossima quartina cambia rima";
   }
-  var bar = state.playing ? Math.min(state.bars, Math.floor(state.step/16)+1) : 0;
+  var waitingChallenge = state.challengeArmed && Date.now()<state.challengeStartAt;
+  var bar = state.playing && !waitingChallenge
+    ? Math.min(state.bars, Math.floor(state.step/16)+1) : 0;
   $("barCount").textContent = state.mode==="minute"
     ? fmtClock(minuteLeft())+" / 1:00"
     : "Barra " + bar + " / " + state.bars;
@@ -1228,7 +1333,8 @@ function paintDots(s16){
   dots.forEach(function(d,i){ d.classList.toggle("on", i===beat); });
 }
 
-function startGame(){
+function startGame(startAtMs){
+  if(typeof startAtMs!=="number" || !isFinite(startAtMs)) startAtMs=null;
   unlockAudio(state.recording);
   if(!currentBuffer()){
     if(beatStartPending) return;
@@ -1236,7 +1342,7 @@ function startGame(){
     toast("Carico il beat «"+state.beatLabel+"»…");
     loadCurrentBeat().then(function(){
       beatStartPending=false;
-      if(!state.playing) startGame();
+      if(!state.playing) startGame(startAtMs);
     }).catch(function(){
       beatStartPending=false;
       toast("Beat non caricato: controlla la connessione e riprova");
@@ -1253,7 +1359,10 @@ function startGame(){
     ? Math.round(60/(60/state.bpm/4)) /* 60 seconds exactly, whatever the BPM */
     : state.bars*16;
   schedStep=-16; uiQueue=[];
-  nextStepTime=AC.currentTime+.08;
+  /* challenge: the count-in is scheduled on the audio clock at the shared
+     wall-clock second, so both phones drop the beat together */
+  nextStepTime=AC.currentTime + (startAtMs
+    ? Math.max(.08,(startAtMs-Date.now())/1000) : .08);
   renderWords();
   clearInterval(schedTimer);
   schedTimer=setInterval(scheduler,25); scheduler();
@@ -1290,6 +1399,7 @@ function finish(){
     : "Serie migliore: "+state.bestStreak+" di fila. Chiudi il video chiedendo: «Tu quante ne prendi?»";
   $("summary").classList.add("show");
   paintWords();
+  onChallengeFinished();
   if(state.recording){
     $("recordLabel").textContent="Salvataggio…";
     $("recordBtn").disabled=true;
@@ -1297,12 +1407,15 @@ function finish(){
   }
 }
 function setPlayUI(){
-  $("playLabel").textContent = state.playing ? (state.paused?"Riprendi":"Pausa") : "Parti";
+  $("playLabel").textContent =
+    state.challengeArmed && Date.now()<state.challengeStartAt ? "Parte da sola…" :
+    state.playing ? (state.paused?"Riprendi":"Pausa") : "Parti";
   $("playIcon").innerHTML = state.playing && !state.paused
     ? '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
 }
 
 $("playBtn").addEventListener("click",function(){
+  if(state.challengeArmed){ toast("Sfida armata: parte da sola allo zero, per fermarla usa Annulla sul palco"); return; }
   if(state.recording){ toast("Stai registrando: premi Ferma e salva per chiudere il take"); return; }
   if(!state.playing){
     /* unlock synchronously in the tap, before any async beat loading:
@@ -1330,13 +1443,17 @@ document.addEventListener("visibilitychange",function(){
   }
 });
 $("shuffleBtn").addEventListener("click",function(){
+  if(state.challengeArmed){ toast("Sfida armata: le parole sono le stesse sui due telefoni"); return; }
   if(state.recording){ toast("Stai registrando: chiudi il take prima di cambiare parole"); return; }
   stopGame(); state.finished=false; state.wordIndex=-1; generateWords(); toast("Nuove parole pronte");
 });
-$("againBtn").addEventListener("click",startGame);
+$("againBtn").addEventListener("click",function(){ startGame(); });
 $("newWordsBtn2").addEventListener("click",function(){ $("summary").classList.remove("show"); state.wordIndex=-1; generateWords(); });
 
 function mark(kind){
+  if(state.challengeArmed && Date.now()<state.challengeStartAt){
+    toast("Aspetta il via: la sfida non è ancora partita"); return;
+  }
   if(state.mode==="minute"){
     if(!state.playing){ toast("Parti prima, poi segna le parole"); return; }
     var open=state.marks.indexOf(null);
@@ -1354,6 +1471,9 @@ function mark(kind){
 }
 $("minuteWords").addEventListener("click",function(e){
   var b=e.target.closest(".minuteword"); if(!b) return;
+  if(state.challengeArmed && Date.now()<state.challengeStartAt){
+    toast("Aspetta il via: la sfida non è ancora partita"); return;
+  }
   if(!state.playing){ toast("Premi Parti: hai un minuto per inserirle"); return; }
   var idx=+b.dataset.idx;
   state.marks[idx] = state.marks[idx]==="hit" ? null : "hit";
@@ -1365,6 +1485,7 @@ $("hitBtn").addEventListener("click",function(){mark("hit");});
 $("missBtn").addEventListener("click",function(){mark("miss");});
 document.addEventListener("keydown",function(e){
   if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(state.challengeArmed && Date.now()<state.challengeStartAt) return;
   if(e.code==="Space"){ e.preventDefault(); state.playing?mark("hit"):startGame(); }
   if(e.key==="x"||e.key==="X") mark("miss");
 });
@@ -1373,6 +1494,7 @@ document.addEventListener("keydown",function(e){
 function chipGroup(id,attr,fn){
   $(id).addEventListener("click",function(e){
     var b=e.target.closest(".chip"); if(!b||b.disabled) return;
+    if(state.challengeArmed){ toast("Sfida armata: impostazioni bloccate fino al via"); return; }
     this.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});
     b.classList.add("on"); fn(b.dataset[attr],b);
   });
@@ -1394,7 +1516,10 @@ BEATS.forEach(function(b){
   var btn=document.createElement("button");
   btn.className="chip"; btn.dataset.beat=b.id;
   btn.innerHTML=b.name+" <small>"+b.bpm+" BPM</small>";
-  btn.addEventListener("click",function(){ stopGame(); setBeat(b); });
+  btn.addEventListener("click",function(){
+    if(state.challengeArmed){ toast("Sfida armata: il beat è lo stesso sui due telefoni"); return; }
+    stopGame(); setBeat(b);
+  });
   beatChips.appendChild(btn);
 });
 var customChip=document.createElement("button");
@@ -1462,16 +1587,18 @@ function setPanel(panelId,headId,open){
   $(panelId).classList.toggle("collapsed",!open);
   $(headId).setAttribute("aria-expanded",String(open));
 }
-[["beatPanel","beatPanelHead"],["modePanel","modePanelHead"]].forEach(function(pair){
+[["challengePanel","challengePanelHead"],["beatPanel","beatPanelHead"],["modePanel","modePanelHead"]].forEach(function(pair){
   $(pair[1]).addEventListener("click",function(){
     setPanel(pair[0],pair[1],$(pair[0]).classList.contains("collapsed"));
   });
 });
 if(window.matchMedia && window.matchMedia("(max-width:880px)").matches){
+  setPanel("challengePanel","challengePanelHead",false);
   setPanel("beatPanel","beatPanelHead",false);
   setPanel("modePanel","modePanelHead",false);
 }
 $("readyBtn").addEventListener("click",function(){
+  setPanel("challengePanel","challengePanelHead",false);
   setPanel("beatPanel","beatPanelHead",false);
   setPanel("modePanel","modePanelHead",false);
   stage.scrollIntoView({behavior:"smooth",block:"start"});
@@ -1622,6 +1749,7 @@ $("exitVideo").addEventListener("click",function(){ setVideoMode(false); });
    Audio = beat (master bus) + microphone voice, mixed in the recording. */
 var recorder=null, recChunks=[], recCanvas=null, recCtx=null, recRaf=null;
 var micSource=null, micGain=null, recUrl=null, recMime="", recStopping=false;
+var recStartTimer=null, challengeToken=0;
 var RW=1080, RH=1920, RMX=120; /* safe side margin */
 
 function rr(c,x,y,w,h,r){
@@ -1726,6 +1854,12 @@ function drawFrame(){
   c.textAlign="left"; c.font="600 42px 'Barlow',sans-serif"; c.fillStyle="#aca0cc";
   c.fillText(state.beatLabel+" · "+state.bpm+" BPM · "+
     MODE_NAMES[state.mode],RMX,272);
+  if(state.challengeCode){
+    c.textAlign="right"; c.font="700 38px 'Barlow Condensed',sans-serif";
+    c.fillStyle="#ffb52e";
+    c.fillText("SFIDA "+state.challengeCode,RW-RMX,272);
+    c.textAlign="left";
+  }
   /* beat dots + progress */
   var curBeat = state.countIn ? state.countIn-1 : (state.playing ? Math.floor((state.step%16)/4) : -1);
   for(var d=0;d<4;d++){
@@ -1875,8 +2009,10 @@ function setRecordUI(){
   $("recBadge").classList.toggle("show",state.recording);
   stage.classList.toggle("recording",state.recording);
 }
-function startRecording(){
+function startRecording(startAtMs){
+  if(typeof startAtMs!=="number" || !isFinite(startAtMs)) startAtMs=null;
   var btn=$("recordBtn");
+  var armToken=challengeToken;
   if(!window.MediaRecorder || !document.createElement("canvas").captureStream){
     toast("Registrazione non supportata qui: usa Modalità video e registra lo schermo");
     ensureCamMic(false); setVideoMode(true);
@@ -1885,6 +2021,12 @@ function startRecording(){
   btn.disabled=true; $("recordLabel").textContent="Preparo camera e microfono…";
   unlockAudio(true);
   ensureCamMic(true).then(function(stream){
+    if(startAtMs && armToken!==challengeToken){
+      /* challenge cancelled while the camera was being prepared */
+      btn.disabled=false; $("recordLabel").textContent="Registra video per i social";
+      setVideoMode(false);
+      return;
+    }
     if(!recCanvas){ recCanvas=document.createElement("canvas"); recCanvas.width=RW; recCanvas.height=RH; }
     recCtx=recCanvas.getContext("2d");
     if(!recDest){ recDest=AC.createMediaStreamDestination(); master.connect(recDest); }
@@ -1915,13 +2057,27 @@ function startRecording(){
     setRecordUI();
     setVideoMode(true);
     drawFrame();
-    recorder.start(250);
-    recLoop();
     var hasCam=!!(stream&&stream.getVideoTracks().length);
-    toast(hasCam&&hasMic?"Registrazione partita: conteggio e via"
-      : hasCam?"Registrazione senza microfono: si sente solo il beat"
-      : "Registrazione senza camera: parole e beat");
-    startGame();
+    if(startAtMs){
+      /* challenge: camera and recorder are armed now, the take itself
+         starts just before the shared zero so no waiting lands in the video */
+      clearTimeout(recStartTimer);
+      recStartTimer=setTimeout(function(){
+        if(!state.recording || !recorder || recorder.state!=="inactive") return;
+        try{ recorder.start(250); }catch(e){}
+        recLoop();
+      },Math.max(0,startAtMs-400-Date.now()));
+      toast(hasCam&&hasMic?"Armato: la registrazione parte da sola allo zero"
+        : hasCam?"Armato senza microfono: nel video si sente solo il beat"
+        : "Armato senza camera: parole e beat");
+    } else {
+      recorder.start(250);
+      recLoop();
+      toast(hasCam&&hasMic?"Registrazione partita: conteggio e via"
+        : hasCam?"Registrazione senza microfono: si sente solo il beat"
+        : "Registrazione senza camera: parole e beat");
+    }
+    startGame(startAtMs);
   }).catch(function(){
     btn.disabled=false; $("recordLabel").textContent="Registra video per i social";
     toast("Registrazione non partita: riprova o registra lo schermo in Modalità video");
@@ -1930,6 +2086,7 @@ function startRecording(){
 function stopRecording(){
   if(!state.recording || recStopping) return;
   recStopping=true;
+  clearTimeout(recStartTimer);
   state.recording=false;
   stopSilentLoop();
   setAudioSession("playback");
@@ -1938,7 +2095,11 @@ function stopRecording(){
   if(micGain){ try{micGain.disconnect();}catch(e){} micGain=null; }
   setRecordUI();
   if(recorder && recorder.state!=="inactive") recorder.stop();
-  else finalizeRecording();
+  else if(recChunks.length) finalizeRecording();
+  else { /* armed challenge cancelled before the take ever started */
+    recStopping=false;
+    setVideoMode(false);
+  }
 }
 function finalizeRecording(){
   recStopping=false;
@@ -1964,7 +2125,13 @@ function finalizeRecording(){
   toast("Take salvato: scaricalo qui sotto");
 }
 $("recordBtn").addEventListener("click",function(){
-  if(state.recording){ stopGame(); stopRecording(); return; }
+  if(state.challengeArmed && !state.recording){
+    toast("Sfida armata senza video: parte da sola allo zero"); return;
+  }
+  if(state.recording){
+    if(state.challengeArmed){ cancelChallenge(); return; }
+    stopGame(); stopRecording(); return;
+  }
   unlockAudio(true);
   startRecording();
 });
@@ -1985,6 +2152,9 @@ function updateCaption(){
         "Tu ce la fai in un minuto?\n"
       : state.bars+" barre, "+state.words.length+" parole da prendere a tempo su "+beatLabel+".\n"+
         "Tu quante ne prendi senza saltarne una?\n")+
+    (state.challengeCode
+      ? "Sfida a due telefoni · codice "+state.challengeCode+" — stesso beat, stesse parole, partenza in contemporanea.\n"
+      : "")+
     "Se ti piacciono i beat e ne vuoi uno su misura, scrivimi su Instagram @fabienph\n"+
     "#KintsugiBars #KintsugiRecords #freestyle #rapitaliano #fabienph";
 }
@@ -1999,6 +2169,277 @@ $("copyCaption").addEventListener("click",function(){
     ta.select(); try{document.execCommand("copy");done();}catch(e){toast("Copia non riuscita: selezionala a mano");}
     ta.remove();
   }
+});
+
+/* ================= SFIDA 2 TELEFONI =================
+   No server, no account: the challenge code carries beat, mode, settings,
+   the word seed and the shared start second (UTC time of day). Whoever
+   creates it decides when both phones start; the other phone just enters
+   the code and arms itself. At zero both drop the same beat on the same
+   words, in the same room or at a distance — phone clocks set to automatic
+   time agree well within a beat. Each phone records its own video. */
+var CH_ALPHABET="0123456789ABCDEFGHJKMNPQRSTVWXYZ"; /* no I, L, O, U */
+var CH_MODES=["grid","big","chain","theme","drop","minute"];
+var CH_DIFFS=["facile","medio","difficile"];
+var CH_BARS=[8,16,32,64], CH_PACE=[32,16,8];
+var CH_DROP_EVERY=[8,16,32,64], CH_DROP_COUNT=[4,8,16];
+var pendingChallenge=null, challengeTicker=null, challengeViaTimer=null;
+
+function formatChallengeCode(compact){
+  return compact.replace(/(.{4})(?=.)/g,"$1-");
+}
+function challengeChecksum(compact15){
+  var s=0;
+  for(var i=0;i<compact15.length;i++)
+    s=(s+(i+1)*(CH_ALPHABET.indexOf(compact15[i])+1)*7)%32;
+  return CH_ALPHABET[s];
+}
+function encodeChallenge(cfg){
+  var v=0n;
+  function push(val,bits){ v=(v<<BigInt(bits))|BigInt(val); }
+  push(1,4); /* version */
+  push(cfg.beatIdx,5);
+  push(CH_MODES.indexOf(cfg.mode),3);
+  push(CH_DIFFS.indexOf(cfg.diff),2);
+  push(CH_BARS.indexOf(cfg.bars),2);
+  push(CH_PACE.indexOf(cfg.pace),2);
+  push(cfg.reveal==="all"?1:0,1);
+  push(CH_DROP_EVERY.indexOf(cfg.dropEvery),2);
+  push(CH_DROP_COUNT.indexOf(cfg.dropCount),2);
+  push(Math.round((cfg.bpm-60)*2),8);
+  push(cfg.seed,24);
+  push(Math.floor(cfg.startAt/1000)%86400,17); /* UTC second of day */
+  var compact="";
+  for(var i=0;i<15;i++){
+    compact=CH_ALPHABET[Number(v&31n)]+compact;
+    v>>=5n;
+  }
+  return formatChallengeCode(compact+challengeChecksum(compact));
+}
+function decodeChallenge(raw){
+  var compact=String(raw||"").toUpperCase()
+    .replace(/O/g,"0").replace(/[IL]/g,"1")
+    .replace(/[^0-9A-Z]/g,"");
+  if(compact.length!==16) return null;
+  for(var i=0;i<16;i++) if(CH_ALPHABET.indexOf(compact[i])<0) return null;
+  if(challengeChecksum(compact.slice(0,15))!==compact[15]) return null;
+  var v=0n;
+  for(i=0;i<15;i++) v=(v<<5n)|BigInt(CH_ALPHABET.indexOf(compact[i]));
+  function take(bits){
+    var mask=(1n<<BigInt(bits))-1n, val=Number(v&mask);
+    v>>=BigInt(bits);
+    return val;
+  }
+  var utcSec=take(17), seed=take(24), bpmEnc=take(8);
+  var dropCount=CH_DROP_COUNT[take(2)], dropEvery=CH_DROP_EVERY[take(2)];
+  var reveal=take(1)?"all":"progressive";
+  var pace=CH_PACE[take(2)], bars=CH_BARS[take(2)];
+  var diff=CH_DIFFS[take(2)], mode=CH_MODES[take(3)];
+  var beatIdx=take(5), version=take(4);
+  if(version!==1 || beatIdx>=BEATS.length || !mode || !diff ||
+     !bars || !pace || !dropEvery || !dropCount || bpmEnc>180) return null;
+  /* the start second is a UTC time of day: take the occurrence nearest now */
+  var now=new Date(), startAt=null;
+  [-1,0,1].forEach(function(dayShift){
+    var cand=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),
+      now.getUTCDate()+dayShift)+utcSec*1000;
+    if(startAt===null || Math.abs(cand-Date.now())<Math.abs(startAt-Date.now()))
+      startAt=cand;
+  });
+  return {
+    code:formatChallengeCode(compact), beatIdx:beatIdx, mode:mode, diff:diff,
+    bars:bars, pace:pace, reveal:reveal, dropEvery:dropEvery,
+    dropCount:dropCount, bpm:60+bpmEnc/2, seed:seed, startAt:startAt
+  };
+}
+function challengeStatus(html){ $("challengeStatus").innerHTML=html; }
+function applyChallenge(cfg){
+  resetRun();
+  state.mode=cfg.mode; state.diff=cfg.diff; state.bars=cfg.bars;
+  state.pace=cfg.pace; state.reveal=cfg.reveal;
+  state.dropEvery=cfg.dropEvery; state.dropCount=cfg.dropCount;
+  state.custom=null; state.bpm=cfg.bpm;
+  $("bpm").value=cfg.bpm;
+  syncChips("modeChips","mode",cfg.mode);
+  syncChips("diffChips","diff",cfg.diff);
+  syncChips("barsChips","bars",cfg.bars);
+  syncChips("paceChips","pace",cfg.pace);
+  syncChips("revealChips","reveal",cfg.reveal);
+  syncChips("dropEveryChips","drop",cfg.dropEvery);
+  syncChips("dropCountChips","count",cfg.dropCount);
+  setBeat(BEATS[cfg.beatIdx],true);
+  updateModeUI();
+  state.challengeCode=cfg.code;
+  state.challengeStartAt=cfg.startAt;
+  generateWords(mulberry32(cfg.seed)); /* same seed, same words, both phones */
+  updateCaption();
+}
+function challengeLeftSecs(cfg){ return (cfg.startAt-Date.now())/1000; }
+function tickChallenge(){
+  var cfg=pendingChallenge;
+  if(!cfg){ clearInterval(challengeTicker); challengeTicker=null; return; }
+  var left=challengeLeftSecs(cfg);
+  if(state.challengeArmed){
+    if(left>0){
+      $("challengeOverlayText").innerHTML=
+        "Sfida parte tra <b>"+fmtClock(left)+"</b>";
+    } else {
+      $("challengeOverlayText").innerHTML="<b>VIA!</b> Stesso beat, stesse parole";
+      setPlayUI(); paintWords();
+      clearInterval(challengeTicker); challengeTicker=null;
+      clearTimeout(challengeViaTimer);
+      challengeViaTimer=setTimeout(function(){
+        $("challengeOverlay").classList.remove("show");
+      },2600);
+    }
+    return;
+  }
+  if(left>0){
+    $("challengeCountdown").innerHTML="Si parte tra <b>"+fmtClock(left)+"</b>";
+  } else {
+    $("challengeCountdown").innerHTML="<b>Codice scaduto</b>";
+    $("armChallengeBtn").disabled=true;
+    challengeStatus("L'orario di partenza è passato: crea una <b>nuova sfida</b> e rimanda il codice.");
+    clearInterval(challengeTicker); challengeTicker=null;
+  }
+}
+function startChallengeTicker(){
+  clearInterval(challengeTicker);
+  tickChallenge();
+  challengeTicker=setInterval(tickChallenge,200);
+}
+function armChallenge(cfg){
+  if(state.challengeArmed) return;
+  if(challengeLeftSecs(cfg)<-2){
+    challengeStatus("L'orario di partenza è già passato: serve un <b>codice nuovo</b>.");
+    toast("Codice scaduto: chiedi una nuova sfida");
+    return;
+  }
+  /* unlock inside the tap, before any async work: iPhone audio + camera */
+  unlockAudio(state.challengeRecord);
+  pendingChallenge=cfg;
+  applyChallenge(cfg);
+  state.challengeArmed=true;
+  document.body.classList.add("challenge-armed");
+  $("challengeOverlay").classList.add("show");
+  $("armChallengeBtn").disabled=true;
+  challengeStatus("Armato. Lascia l'app aperta e lo schermo acceso: allo zero parti da solo, insieme all'altro telefono.");
+  stage.scrollIntoView({behavior:"smooth",block:"start"});
+  startChallengeTicker();
+  var token=++challengeToken;
+  loadBeat(BEATS[cfg.beatIdx]).then(function(){
+    if(token!==challengeToken || !state.challengeArmed) return;
+    if(state.challengeRecord) startRecording(cfg.startAt);
+    else startGame(cfg.startAt);
+  }).catch(function(){
+    if(token!==challengeToken) return;
+    cancelChallenge();
+    challengeStatus("Beat non caricato in tempo: controlla la connessione e ricrea la sfida.");
+    toast("Beat non caricato: sfida annullata");
+  });
+}
+function cancelChallenge(){
+  challengeToken++;
+  clearInterval(challengeTicker); challengeTicker=null;
+  clearTimeout(challengeViaTimer);
+  var wasRecording=state.recording;
+  state.challengeArmed=false;
+  document.body.classList.remove("challenge-armed");
+  $("challengeOverlay").classList.remove("show");
+  stopGame();
+  if(wasRecording) stopRecording();
+  else setVideoMode(false);
+  $("armChallengeBtn").disabled=false;
+  challengeStatus("Sfida annullata. Puoi crearne una nuova quando vuoi.");
+  toast("Sfida annullata");
+}
+function onChallengeFinished(){
+  if(!state.challengeArmed) return;
+  state.challengeArmed=false;
+  document.body.classList.remove("challenge-armed");
+  clearInterval(challengeTicker); challengeTicker=null;
+  clearTimeout(challengeViaTimer);
+  $("challengeOverlay").classList.remove("show");
+  $("armChallengeBtn").disabled=false;
+  challengeStatus("<b>Sfida finita.</b> Scarica il tuo video e confrontalo con l'altro take: stesso beat, stesse parole. Per la rivincita, crea una nuova sfida.");
+}
+$("cancelChallengeBtn").addEventListener("click",cancelChallenge);
+chipGroup("delayChips","delay",function(v){ state.challengeDelay=+v; });
+chipGroup("challengeVideoChips","cvideo",function(v){
+  state.challengeRecord=(v==="rec");
+});
+$("createChallengeBtn").addEventListener("click",function(){
+  if(state.challengeArmed){ toast("Sfida già armata"); return; }
+  if(state.isUpload || state.custom){
+    challengeStatus("Con un <b>beat caricato</b> o le <b>parole tue</b> la sfida non si può condividere col codice: scegli un beat della libreria e torna alle parole del gioco, poi crea la sfida.");
+    toast("Sfida solo con beat della libreria e parole del gioco");
+    return;
+  }
+  var seed=Math.floor(secureRandom()*16777216);
+  var startAt=Math.ceil((Date.now()+state.challengeDelay*1000)/1000)*1000;
+  var cfg={
+    beatIdx:BEATS.indexOf(state.beat), mode:state.mode, diff:state.diff,
+    bars:state.bars, pace:state.pace, reveal:state.reveal,
+    dropEvery:state.dropEvery, dropCount:state.dropCount,
+    bpm:state.bpm, seed:seed, startAt:startAt
+  };
+  cfg.code=encodeChallenge(cfg);
+  pendingChallenge=cfg;
+  applyChallenge(cfg);
+  $("challengeCodeText").textContent=cfg.code;
+  $("challengeCreated").hidden=false;
+  $("armChallengeBtn").disabled=false;
+  challengeStatus("Sfida creata: <b>"+state.beatLabel+"</b> · "+MODE_NAMES[state.mode]+
+    ". Manda il codice all'altro telefono, poi premi <b>Sono pronto — armati</b>.");
+  startChallengeTicker();
+});
+$("armChallengeBtn").addEventListener("click",function(){
+  if(pendingChallenge) armChallenge(pendingChallenge);
+});
+$("copyChallengeBtn").addEventListener("click",function(){
+  if(!pendingChallenge) return;
+  var text=pendingChallenge.code;
+  function done(){ toast("Codice sfida copiato: mandalo all'altro telefono"); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text;
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy");done();}
+    catch(e){toast("Copia non riuscita: dettalo a voce");}
+    ta.remove();
+  }
+});
+$("challengeInput").addEventListener("input",function(){
+  var cfg=decodeChallenge(this.value);
+  if(!cfg){
+    if(this.value.replace(/[^0-9A-Za-z]/g,"").length>=16)
+      challengeStatus("Codice non valido: ricontrolla le lettere, o fattelo rimandare.");
+    return;
+  }
+  var left=challengeLeftSecs(cfg);
+  loadBeat(BEATS[cfg.beatIdx]).catch(function(){}); /* preload for the zero */
+  challengeStatus(left>0
+    ? "Codice valido: <b>"+BEATS[cfg.beatIdx].name+"</b> · "+MODE_NAMES[cfg.mode]+
+      " · si parte tra <b>"+fmtClock(left)+"</b>. Premi Entra e armati."
+    : "Codice valido ma l'orario di partenza è passato: chiedi un <b>codice nuovo</b>.");
+});
+function joinChallenge(){
+  if(state.challengeArmed){ toast("Sfida già armata"); return; }
+  var cfg=decodeChallenge($("challengeInput").value);
+  if(!cfg){
+    challengeStatus("Codice non valido: sono 16 caratteri, ricontrollali o fattelo rimandare.");
+    toast("Codice sfida non valido");
+    return;
+  }
+  if(challengeLeftSecs(cfg)<8 && challengeLeftSecs(cfg)>-2)
+    toast("Pochi secondi al via: armati subito");
+  armChallenge(cfg);
+}
+$("joinChallengeBtn").addEventListener("click",joinChallenge);
+$("challengeInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){ e.preventDefault(); joinChallenge(); }
 });
 
 /* ================= INIT ================= */

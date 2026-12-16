@@ -1,12 +1,13 @@
 {
   "name": "Kintsugi Bars",
   "short_name": "Kintsugi Bars",
-  "description": "App freestyle di Fabien PH \u00b7 Kintsugi Records",
+  "description": "App freestyle di Fabien PH · Kintsugi Records",
+  "lang": "it",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
-  "background_color": "#120a24",
-  "theme_color": "#120a24",
+  "background_color": "#0c0913",
+  "theme_color": "#0c0913",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -16,8 +17,7 @@
     {
       "src": "icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
