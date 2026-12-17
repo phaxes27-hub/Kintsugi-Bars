@@ -374,7 +374,8 @@ body.challenge-armed .daily,body.challenge-armed .listen{pointer-events:none;opa
 body.challenge-armed .top{pointer-events:none;opacity:.55}
 
 /* video mode */
-body.video .top,body.video .daily,body.video .listen,body.video .setup,body.video .extras,body.video .markrow,body.video .hint,body.video .recresult{display:none}
+body.video .top,body.video .daily,body.video .listen,body.video .setup,body.video .extras,body.video .markrow,body.video .hint,body.video .recresult,body.video .copyright{display:none}
+.copyright{text-align:center;color:var(--muted);font-size:12.5px;margin:4px 0 22px}
 body.video .wrap{max-width:640px;padding:10px 10px 24px}
 body.video .layout{grid-template-columns:1fr}
 body.video .stage{min-height:calc(100dvh - 130px)}
@@ -685,6 +686,8 @@ body.video #exitVideo{display:inline-flex}
       </a>
     </div>
   </section>
+
+  <footer class="copyright">© 2026 Kintsugi Records — Kintsugi Bars. Tutti i diritti riservati.</footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -864,23 +867,23 @@ var THEMES = [
 /* Fabien PH fixed library. BPM measured from each file so the word grid
    lands on the beat's bars; the slider can fine-tune if needed. */
 var BEATS = [
- {id:"money-tree",       name:"Money Tree",       bpm:70,   src:"assets/beats/money-tree.mp3"},
- {id:"club-bounce-2",    name:"Club Bounce 2",    bpm:106,  src:"assets/beats/club-bounce-2.mp3"},
- {id:"2000-vibes",       name:"2000 Vibes",       bpm:93,   src:"assets/beats/2000-vibes.mp3"},
- {id:"freestyle-flow",   name:"Freestyle Flow",   bpm:79,   src:"assets/beats/freestyle-flow.mp3"},
+ {id:"money-tree",       name:"Money Tree",       bpm:70, src:"assets/beats/money-tree.mp3"},
+ {id:"club-bounce-2",    name:"Club Bounce 2",    bpm:106, src:"assets/beats/club-bounce-2.mp3"},
+ {id:"2000-vibes",       name:"2000 Vibes",       bpm:93, src:"assets/beats/2000-vibes.mp3"},
+ {id:"freestyle-flow",   name:"Freestyle Flow",   bpm:79, src:"assets/beats/freestyle-flow.mp3"},
  {id:"vinyl-scratch",    name:"Vinyl Scratch",    bpm:92.5, src:"assets/beats/vinyl-scratch.mp3"},
- {id:"2000-vibes-2",     name:"2000 Vibes 2",     bpm:92,   src:"assets/beats/2000-vibes-2.mp3"},
+ {id:"2000-vibes-2",     name:"2000 Vibes 2",     bpm:92, src:"assets/beats/2000-vibes-2.mp3"},
  {id:"vinyl-chops-vol-2",name:"Vinyl Chops Vol 2",bpm:91.5, src:"assets/beats/vinyl-chops-vol-2.mp3"},
- {id:"street-smarts-2",  name:"Street Smarts 2",  bpm:92,   src:"assets/beats/street-smarts-2.mp3"},
+ {id:"street-smarts-2",  name:"Street Smarts 2",  bpm:92, src:"assets/beats/street-smarts-2.mp3"},
  {id:"concrete-dreams-2",name:"Concrete Dreams 2",bpm:71.5, src:"assets/beats/concrete-dreams-2.mp3"},
- {id:"concrete-dreams",  name:"Concrete Dreams",  bpm:71,   src:"assets/beats/concrete-dreams.mp3"},
- {id:"vinyl-scratch-2",  name:"Vinyl Scratch 2",  bpm:94,   src:"assets/beats/vinyl-scratch-2.mp3"},
- {id:"vinyl-chops-vol",  name:"Vinyl Chops Vol",  bpm:93,   src:"assets/beats/vinyl-chops-vol.mp3"},
+ {id:"concrete-dreams",  name:"Concrete Dreams",  bpm:71, src:"assets/beats/concrete-dreams.mp3"},
+ {id:"vinyl-scratch-2",  name:"Vinyl Scratch 2",  bpm:94, src:"assets/beats/vinyl-scratch-2.mp3"},
+ {id:"vinyl-chops-vol",  name:"Vinyl Chops Vol",  bpm:93, src:"assets/beats/vinyl-chops-vol.mp3"},
  {id:"money-tree-2",     name:"Money Tree 2",     bpm:69.5, src:"assets/beats/money-tree-2.mp3"},
- {id:"stillness-speaks", name:"Stillness Speaks", bpm:81,   src:"assets/beats/stillness-speaks.mp3"},
- {id:"freestyle-flow-2", name:"Freestyle Flow 2", bpm:75,   src:"assets/beats/freestyle-flow-2.mp3"},
- {id:"club-bounce",      name:"Club Bounce",      bpm:101,  src:"assets/beats/club-bounce.mp3"},
- {id:"street-smarts",    name:"Street Smarts",    bpm:92,   src:"assets/beats/street-smarts.mp3"}
+ {id:"stillness-speaks", name:"Stillness Speaks", bpm:81, src:"assets/beats/stillness-speaks.mp3"},
+ {id:"freestyle-flow-2", name:"Freestyle Flow 2", bpm:75, src:"assets/beats/freestyle-flow-2.mp3"},
+ {id:"club-bounce",      name:"Club Bounce",      bpm:101, src:"assets/beats/club-bounce.mp3"},
+ {id:"street-smarts",    name:"Street Smarts",    bpm:92, src:"assets/beats/street-smarts.mp3"}
 ];
 
 /* Beat di partenza: Vinyl Scratch 2, primo della lista e già selezionato
