@@ -410,7 +410,7 @@ body.video #exitVideo{display:inline-flex}
     <div class="stagecol">
       <section class="stage" id="stage" aria-label="Griglia delle parole">
         <div class="stagehead">
-          <div class="beatname" id="beatName">Money Tree <span>70 BPM</span></div>
+          <div class="beatname" id="beatName">Vinyl Scratch 2 <span>94 BPM</span></div>
           <div class="barcount" id="barCount">Barra 0 / 16</div>
         </div>
         <div class="dots" aria-hidden="true"><div class="dot down"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
@@ -538,8 +538,8 @@ body.video #exitVideo{display:inline-flex}
         <div class="chips" id="beatChips"></div>
         <div class="sliderrow">
           <label for="bpm">BPM</label>
-          <input type="range" id="bpm" min="60" max="150" step="0.5" value="70">
-          <output id="bpmOut">70</output>
+          <input type="range" id="bpm" min="60" max="150" step="0.5" value="94">
+          <output id="bpmOut">94</output>
         </div>
         <div class="sliderrow">
           <label for="vol">Volume</label>
@@ -883,9 +883,14 @@ var BEATS = [
  {id:"street-smarts",    name:"Street Smarts",    bpm:92,   src:"assets/beats/street-smarts.mp3"}
 ];
 
+/* Beat di partenza: Vinyl Scratch 2, primo della lista e già selezionato
+   all'apertura. L'ordine di BEATS resta invariato perché i codici sfida
+   già creati codificano il beat per indice. */
+var DEFAULT_BEAT = BEATS.filter(function(b){ return b.id==="vinyl-scratch-2"; })[0] || BEATS[0];
+
 /* ================= STATE ================= */
 var state = {
-  beat: BEATS[0], bpm: BEATS[0].bpm, beatLabel: BEATS[0].name, isUpload: false,
+  beat: DEFAULT_BEAT, bpm: DEFAULT_BEAT.bpm, beatLabel: DEFAULT_BEAT.name, isUpload: false,
   mode: "grid", diff: "medio", bars: 16, pace: 16,
   reveal: "progressive", dropEvery: 8, dropCount: 4,
   words: [], marks: [], theme: null, family: null, custom: null,
@@ -1609,7 +1614,7 @@ function setBeat(beat,keepBpm){
   updateCaption();
 }
 var beatChips=$("beatChips");
-BEATS.forEach(function(b){
+[DEFAULT_BEAT].concat(BEATS.filter(function(b){ return b!==DEFAULT_BEAT; })).forEach(function(b){
   var btn=document.createElement("button");
   btn.className="chip"; btn.dataset.beat=b.id;
   btn.innerHTML=b.name+" <small>"+b.bpm+" BPM</small>";
@@ -2580,7 +2585,7 @@ $("challengeInput").addEventListener("keydown",function(e){
 });
 
 /* ================= INIT ================= */
-setBeat(BEATS[0]);
+setBeat(DEFAULT_BEAT);
 generateWords();
 setPlayUI();
 </script>
